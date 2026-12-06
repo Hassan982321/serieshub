@@ -12,6 +12,6 @@ export function SeriesCard({ item, rank }: { item: Series; rank?: number }) {
    <Image src={imageUrl(item.posterPath)} alt={`${item.title} poster`} fill sizes="(max-width: 640px) 42vw, (max-width: 1024px) 22vw, 180px" className="poster-img" />
    <span className="poster-overlay"><span>View details</span></span>
   </Link>
-  <div className="card-info"><Link href={`/series/${item.slug}/`} className="card-title">{item.title}</Link><div className="card-meta"><span>{yearOf(item.releaseDate)}</span>{item.rating != null && <span className="rating"><Star size={12} fill="currentColor"/> {item.rating.toFixed(1)}</span>}</div><div className="card-genre">{item.genres.slice(0,2).join(' · ')}</div></div>
+  <div className="card-info"><Link href={`/series/${item.slug}/`} className="card-title">{item.title}</Link><div className="card-meta"><span>{yearOf(item.releaseDate)}</span>{item.rating != null && <span className="rating"><Star size={12} fill="currentColor"/> {item.ratingSource?.toLowerCase().includes('imdb') ? 'IMDb ' : ''}{item.rating.toFixed(1)}</span>}</div><div className="card-genre">{item.genres.slice(0,2).join(' · ')}</div></div>
  </motion.article>
 }
