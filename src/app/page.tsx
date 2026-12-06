@@ -37,7 +37,7 @@ export default function Home(){
     <div className="section-heading"><h2>Explore streaming platforms</h2><span className="browse-hint">Select a platform to browse its series</span></div>
     <div className="platform-grid">{platforms.map(p=><Link className="genre-tile platform-tile" href={`/platform/${p.id}/`} key={p.id}><span className="platform-label">STREAMING PLATFORM</span><h3>{p.name}</h3><p>{p.description}</p><span className="tile-arrow">View series <ArrowRight size={14}/></span></Link>)}</div>
    </section>
-   <p className="tmdb-credit">SeriesHub editorial catalogue. Streaming availability may vary by country; confirm with the official platform.</p>
+   <p className="catalogue-note">SeriesHub editorial catalogue. Streaming availability may vary by country; confirm with the official platform.</p>
   </main>
  </>;
 }
