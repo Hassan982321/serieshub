@@ -5,9 +5,9 @@ export interface WatchAvailability { region: string; link?: string; providers: W
 export interface Series {
   id: string; slug: string; title: string; originalTitle?: string; overview: string;
   tagline?: string; posterPath?: string; backdropPath?: string; releaseDate?: string; genres: string[];
-  rating?: number; ratingSource?: 'IMDb' | 'Other'; numberOfSeasons?: number; numberOfEpisodes?: number;
+  rating?: number; ratingSource?: string; numberOfSeasons?: number; numberOfEpisodes?: number;
   countries?: string[]; languages?: string[]; creators?: string[]; cast?: Person[]; crew?: CrewMember[];
-  productionCompanies?: string[]; trailerUrl?: string; platform?: string[]; watchUrl?: string; watchProviders?: WatchAvailability;
+  productionCompanies?: string[]; imageSource?: string; imageLicense?: string; sourceUrl?: string; factCheckedAt?: string; trailerUrl?: string; platform?: string[]; watchUrl?: string; watchProviders?: WatchAvailability;
   featured?: boolean; published: boolean; seoTitle?: string; seoDescription?: string; addedAt?: string;
 }
 export interface Ranking { id: string; title: string; description: string; series: string[]; updatedAt?: string; source?: string; published: boolean }
