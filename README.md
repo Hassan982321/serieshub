@@ -30,16 +30,20 @@ Open http://127.0.0.1:4317. The utility binds to loopback only; never expose por
 
 The local studio can read, validate, save, back up, export and import the JSON content files. Changes are written to your local project. Run a new build and push the updated files to GitHub to publish them.
 
+## Catalogue status
+
+The current intake catalogue contains 244 records: 10 existing published entries and 234 draft title records collected from official Netflix, HBO Max, Prime Video and Apple TV catalogue pages. Drafts are intentionally unpublished until an editor adds a proper synopsis, genre, verified release details, licensed artwork, official trailer and region-specific watch availability. The catalogue source note and source page are stored with each draft. These are title-intake records, not 234 fully researched show profiles.
+
 ## Content files
 
-- `data/series.json` — series metadata, artwork URLs, trailers and watch links
+- `data/series.json` — series metadata, draft title intake, artwork source/licensing notes, trailers and watch links
 - `data/rankings.json` — editorial rankings (up to 50 titles per list)
 - `data/genres.json` — genre directory
 - `data/platforms.json` — streaming platform directory
 - `data/advertisements.json` — Adsterra placement configuration
 - `data/settings.json` — site identity and SEO settings
 
-Use only verified facts. Do not invent ratings, credits, trailers, images or regional platform availability. Record artwork source and licensing notes when adding images. Rankings curated by the team must be labelled as SeriesHub editorial selections, not official platform charts.
+Use only verified facts. Do not invent ratings, credits, trailers, images or regional platform availability. Record artwork source and licensing notes when adding images. Keep records unpublished until their details and artwork are individually reviewed. Rankings curated by the team must be labelled as SeriesHub editorial selections, not official platform charts.
 
 ## Validate and build
 
