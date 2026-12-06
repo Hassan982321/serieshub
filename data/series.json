@@ -24,18 +24,50 @@
     ],
     "cast": [
       {
+        "name": "Winona Ryder"
+      },
+      {
+        "name": "David Harbour"
+      },
+      {
         "name": "Millie Bobby Brown",
         "character": "Eleven"
       },
       {
         "name": "Finn Wolfhard",
         "character": "Mike Wheeler"
+      },
+      {
+        "name": "Gaten Matarazzo"
+      },
+      {
+        "name": "Caleb McLaughlin"
+      },
+      {
+        "name": "Noah Schnapp"
+      },
+      {
+        "name": "Sadie Sink"
+      },
+      {
+        "name": "Natalia Dyer"
+      },
+      {
+        "name": "Charlie Heaton"
       }
     ],
     "featured": true,
     "published": true,
     "seoTitle": "Stranger Things — SeriesHub",
-    "seoDescription": "Explore Stranger Things: story, cast, seasons, ratings and where to watch."
+    "seoDescription": "Explore Stranger Things: story, cast, seasons, ratings and where to watch.",
+    "sourceUrl": "https://www.netflix.com/pk/title/80057281",
+    "watchUrl": "https://www.netflix.com/pk/title/80057281",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Netflix Pakistan title page; release, seasons, synopsis, creators and cast checked against the official listing.",
+    "factCheckedAt": "2026-12-06"
   },
   {
     "id": "s2",
@@ -59,7 +91,38 @@
       "Baran bo Odar",
       "Jantje Friese"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.netflix.com/pk/title/80100172",
+    "watchUrl": "https://www.netflix.com/pk/title/80100172",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Netflix Pakistan title page; synopsis, three seasons, creators and cast checked against the official listing.",
+    "factCheckedAt": "2026-12-06",
+    "cast": [
+      {
+        "name": "Louis Hofmann"
+      },
+      {
+        "name": "Oliver Masucci"
+      },
+      {
+        "name": "Jördis Triebel"
+      },
+      {
+        "name": "Maja Schöne"
+      },
+      {
+        "name": "Karoline Eichhorn"
+      },
+      {
+        "name": "Sebastian Rudolph"
+      },
+      {
+        "name": "Mark Waschke"
+      }
+    ]
   },
   {
     "id": "s3",
@@ -79,7 +142,14 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.hbo.com/the-last-of-us",
+    "platform": [
+      "hbo-max"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "HBO official series catalogue and HBO Max Pakistan sitemap list the title; direct Pakistan watch destination not confirmed.",
+    "factCheckedAt": "2026-12-06"
   },
   {
     "id": "s4",
@@ -99,7 +169,28 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.primevideo.com/detail/0S1FYJ3LY9KTL9C7WFFAGA9F6F?tr=pk",
+    "watchUrl": "https://www.primevideo.com/detail/0S1FYJ3LY9KTL9C7WFFAGA9F6F?tr=pk",
+    "platform": [
+      "amazon-prime"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Prime Video Pakistan title page; synopsis, season count, lead cast and IMDb rating display checked.",
+    "factCheckedAt": "2026-12-06",
+    "rating": 8.5,
+    "ratingSource": "IMDb (displayed on Prime Video)",
+    "cast": [
+      {
+        "name": "Karl Urban"
+      },
+      {
+        "name": "Jack Quaid"
+      },
+      {
+        "name": "Antony Starr"
+      }
+    ]
   },
   {
     "id": "s5",
@@ -119,7 +210,29 @@
     "languages": [
       "Korean"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.netflix.com/pk/title/81040344",
+    "watchUrl": "https://www.netflix.com/pk/title/81040344",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Netflix Pakistan title page; synopsis, three seasons, creator and lead cast checked against the official listing.",
+    "factCheckedAt": "2026-12-06",
+    "creators": [
+      "Hwang Dong-hyuk"
+    ],
+    "cast": [
+      {
+        "name": "Lee Jung-jae"
+      },
+      {
+        "name": "Lee Byung-hun"
+      },
+      {
+        "name": "Yim Si-wan"
+      }
+    ]
   },
   {
     "id": "s6",
@@ -139,7 +252,10 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.amc.com/shows/the-walking-dead--1002293",
+    "catalogueSource": "AMC official series page; synopsis and selected cast checked. Streaming availability is not asserted.",
+    "factCheckedAt": "2026-12-06"
   },
   {
     "id": "s7",
@@ -159,7 +275,14 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.hbo.com/house-of-the-dragon",
+    "platform": [
+      "hbo-max"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "HBO official series page and HBO Max Pakistan sitemap list the title; direct Pakistan watch destination not confirmed.",
+    "factCheckedAt": "2026-12-06"
   },
   {
     "id": "s8",
@@ -179,7 +302,45 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.netflix.com/pk/title/80189221",
+    "watchUrl": "https://www.netflix.com/pk/title/80189221",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Netflix Pakistan title page; synopsis, 10 episodes, creator and cast checked against the official listing.",
+    "factCheckedAt": "2026-12-06",
+    "creators": [
+      "Mike Flanagan"
+    ],
+    "numberOfEpisodes": 10,
+    "cast": [
+      {
+        "name": "Michiel Huisman"
+      },
+      {
+        "name": "Carla Gugino"
+      },
+      {
+        "name": "Timothy Hutton"
+      },
+      {
+        "name": "Henry Thomas"
+      },
+      {
+        "name": "Elizabeth Reaser"
+      },
+      {
+        "name": "Oliver Jackson-Cohen"
+      },
+      {
+        "name": "Kate Siegel"
+      },
+      {
+        "name": "Victoria Pedretti"
+      }
+    ]
   },
   {
     "id": "s9",
@@ -198,7 +359,47 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.netflix.com/pk/title/80002479",
+    "watchUrl": "https://www.netflix.com/pk/title/80002479",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Netflix Pakistan title page; synopsis, creator and cast checked against the official listing.",
+    "factCheckedAt": "2026-12-06",
+    "creators": [
+      "Steven Knight"
+    ],
+    "cast": [
+      {
+        "name": "Cillian Murphy"
+      },
+      {
+        "name": "Paul Anderson"
+      },
+      {
+        "name": "Sophie Rundle"
+      },
+      {
+        "name": "Helen McCrory"
+      },
+      {
+        "name": "Ned Dennehy"
+      },
+      {
+        "name": "Finn Cole"
+      },
+      {
+        "name": "Natasha O'Keeffe"
+      },
+      {
+        "name": "Harry Kirton"
+      },
+      {
+        "name": "Joe Cole"
+      }
+    ]
   },
   {
     "id": "s10",
@@ -218,7 +419,14 @@
     "languages": [
       "English"
     ],
-    "published": true
+    "published": true,
+    "sourceUrl": "https://www.netflix.com/title/80189685",
+    "platform": [
+      "netflix"
+    ],
+    "availabilityRegion": "Pakistan",
+    "catalogueSource": "Official Netflix title page and Netflix Pakistan TV catalogue; verify season count separately before updating.",
+    "factCheckedAt": "2026-12-06"
   },
   {
     "id": "catalogue-vincenzo",
