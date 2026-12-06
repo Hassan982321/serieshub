@@ -3,9 +3,9 @@ export interface CrewMember { name: string; job?: string; department?: string }
 export interface WatchProvider { id: number; name: string; logoPath?: string; type: 'flatrate' | 'free' | 'ads' | 'rent' | 'buy' }
 export interface WatchAvailability { region: string; link?: string; providers: WatchProvider[] }
 export interface Series {
-  id: string; tmdbId?: number; slug: string; title: string; originalTitle?: string; overview: string;
+  id: string; slug: string; title: string; originalTitle?: string; overview: string;
   tagline?: string; posterPath?: string; backdropPath?: string; releaseDate?: string; genres: string[];
-  rating?: number; ratingSource?: 'TMDB' | 'IMDb' | 'Other'; voteCount?: number; popularity?: number; tmdbUpdatedAt?: string; numberOfSeasons?: number; numberOfEpisodes?: number;
+  rating?: number; ratingSource?: 'IMDb' | 'Other'; numberOfSeasons?: number; numberOfEpisodes?: number;
   countries?: string[]; languages?: string[]; creators?: string[]; cast?: Person[]; crew?: CrewMember[];
   productionCompanies?: string[]; trailerUrl?: string; platform?: string[]; watchUrl?: string; watchProviders?: WatchAvailability;
   featured?: boolean; published: boolean; seoTitle?: string; seoDescription?: string; addedAt?: string;
