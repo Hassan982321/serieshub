@@ -17,7 +17,7 @@
 <section id="discovery" class="view hidden">
  <div class="panel">
   <div class="section-title"><h2>Real TV catalogue from TMDB</h2><span class="pill green">Live TMDB source</span></div>
-  <p class="hint">Fetch real TV-series records from TMDB. Choose a source, review the results, then import up to 20 titles at a time. Imported titles include official TMDB synopsis, artwork, rating, vote count, release date, seasons, episodes, cast, creators and trailer when supplied by TMDB. Streaming platforms are left unassigned until you verify them.</p>
+  <p class="hint">Fetch real TV-series records from TMDB. Choose a source, review the results, then import up to 20 titles at a time. Imported titles include TMDB metadata, artwork, ratings, seasons, episodes, cast, creators and trailers when available. Streaming availability is fetched for Pakistan (PK) from TMDB's JustWatch-powered provider feed; unavailable titles are not assigned a platform.</p>
   <div class="toolbar">
    <button class="btn primary" onclick="loadDiscovery('weekly')">Trending this week</button>
    <button class="btn" onclick="loadDiscovery('top-rated')">Top rated</button>
@@ -26,6 +26,8 @@
    <button class="btn" onclick="loadDiscovery('genre')">Discover genre</button>
   </div>
   <div class="row" style="justify-content:space-between;margin:14px 0"><span id="discoverStatus" class="hint">Choose a source to load live TMDB results.</span><button class="btn primary" onclick="importSelectedDiscovery()">Import selected titles</button></div>
+  <div class="row" style="margin:12px 0"><button class="btn" onclick="syncExistingTmdb()">↻ Refresh all existing series data + trailers + Pakistan watch availability</button><span id="syncStatus" class="hint">Refreshes every existing record that has a TMDB ID.</span></div>
+  <p class="hint">Watch links open the TMDB title availability page. Provider names and availability are supplied by JustWatch through TMDB; direct app deep links are not provided by this feed. Attribution: JustWatch.</p>
   <div id="discoverResults"></div>
   <div class="row" style="margin-top:14px"><button class="btn" onclick="changeDiscoveryPage(-1)">← Previous</button><span id="discoverPage" class="hint">Page 1</span><button class="btn" onclick="changeDiscoveryPage(1)">Next →</button></div>
  </div>
@@ -91,6 +93,16 @@ function loadSettings(){const s=files['settings.json']||{};$('siteName').value=s
 async function saveSettings(){const s={...files['settings.json'],name:$('siteName').value,tagline:$('siteTagline').value,seoTitle:$('siteSeo').value,seoDescription:$('siteDescription').value};try{await saveFile('settings.json',s);files['settings.json']=s;toast('Settings saved.')}catch(e){toast(e.message)}}
 
 let discoveryKind='weekly',discoveryPage=1,discoveryItems=[];
+async function syncExistingTmdb(){
+ if(!confirm('Refresh all existing TMDB-linked series with current details, trailers and Pakistan streaming availability?'))return;
+ $('syncStatus').textContent='Refreshing existing TMDB records…';
+ try{
+  const result=await api('tmdb-sync-all',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({})});
+  $('syncStatus').textContent='Refreshed '+result.refreshed+' series for '+result.region+'. Provider offers were found for '+result.items.filter(x=>x.providers>0).length+' titles.';
+  toast('Existing series metadata and watch availability refreshed');
+  await refresh();
+ }catch(e){$('syncStatus').textContent=e.message;toast(e.message)}
+}
 async function loadDiscovery(kind,page=1){
  discoveryKind=kind;discoveryPage=page;
  const genre=$('discoverGenre').value;
