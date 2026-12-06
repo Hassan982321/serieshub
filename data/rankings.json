@@ -1,11 +1,133 @@
 [
- {"id":"this-week","title":"Top 10 Web Series This Week","description":"Our editorial selection of the ten series worth adding to your watchlist this week.","series":["stranger-things","dark","the-last-of-us","the-boys","squid-game","house-of-the-dragon","peaky-blinders","the-witcher","the-haunting-of-hill-house","the-walking-dead"],"published":true},
- {"id":"this-month","title":"Top 10 Web Series This Month","description":"A hand-curated monthly watchlist, updated by the SeriesHub editors.","series":["the-last-of-us","stranger-things","squid-game","dark","the-boys"],"published":true},
- {"id":"horror","title":"Top 10 Horror Web Series","description":"Supernatural mysteries, unsettling stories and horror series selected by our editors.","series":["the-haunting-of-hill-house","the-walking-dead","stranger-things","dark"],"published":true},
- {"id":"thriller","title":"Top 10 Thriller Web Series","description":"Suspense-filled series and gripping stories for your next binge.","series":["squid-game","dark","the-last-of-us","the-boys"],"published":true},
- {"id":"crime","title":"Top 10 Crime Web Series","description":"Crime dramas, investigations and unforgettable antiheroes.","series":["peaky-blinders","dark","the-boys"],"published":true},
- {"id":"action","title":"Top 10 Action Web Series","description":"High-stakes action, adventure and fantasy series.","series":["the-boys","the-witcher","the-last-of-us","house-of-the-dragon"],"published":true},
- {"id":"netflix","title":"Top 10 Netflix Series","description":"A curated selection of series available on Netflix. Availability varies by country.","series":["stranger-things","dark","squid-game","peaky-blinders","the-witcher","the-haunting-of-hill-house"],"published":true},
- {"id":"amazon-prime","title":"Top 10 Amazon Prime Series","description":"Series associated with Amazon Prime Video, subject to regional availability.","series":["the-boys"],"published":true},
- {"id":"international","title":"Top 10 International Series","description":"Standout stories from around the world, beyond a single language or market.","series":["dark","squid-game","peaky-blinders"],"published":true}
+  {
+    "id": "editors-choice",
+    "title": "SeriesHub's Top 10 Web Series",
+    "description": "Our editorial picks based on storytelling, performances, audience reception and lasting impact. This ranking currently covers the titles in the imported SeriesHub catalogue and will improve as the catalogue grows.",
+    "series": [
+      "dark",
+      "stranger-things",
+      "peaky-blinders",
+      "the-last-of-us",
+      "the-haunting-of-hill-house",
+      "the-boys",
+      "squid-game",
+      "house-of-the-dragon",
+      "the-witcher",
+      "the-walking-dead"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection"
+  },
+  {
+    "id": "this-week",
+    "title": "Weekly Watchlist — refresh with TMDB",
+    "description": "Starter editorial watchlist only. Open SeriesHub Studio → TMDB Discovery → Trending this week to replace this with current TMDB weekly trending results.",
+    "series": [
+      "stranger-things",
+      "dark",
+      "the-last-of-us",
+      "the-boys",
+      "squid-game",
+      "house-of-the-dragon",
+      "peaky-blinders",
+      "the-witcher",
+      "the-haunting-of-hill-house",
+      "the-walking-dead"
+    ],
+    "published": true
+  },
+  {
+    "id": "this-month",
+    "title": "Top 10 Web Series This Month",
+    "description": "A hand-curated monthly watchlist, updated by the SeriesHub editors.",
+    "series": [
+      "the-last-of-us",
+      "stranger-things",
+      "squid-game",
+      "dark",
+      "the-boys"
+    ],
+    "published": true
+  },
+  {
+    "id": "horror",
+    "title": "Top 10 Horror Web Series",
+    "description": "Supernatural mysteries, unsettling stories and horror series selected by our editors.",
+    "series": [
+      "the-haunting-of-hill-house",
+      "the-walking-dead",
+      "stranger-things",
+      "dark"
+    ],
+    "published": true
+  },
+  {
+    "id": "thriller",
+    "title": "Top 10 Thriller Web Series",
+    "description": "Suspense-filled series and gripping stories for your next binge.",
+    "series": [
+      "squid-game",
+      "dark",
+      "the-last-of-us",
+      "the-boys"
+    ],
+    "published": true
+  },
+  {
+    "id": "crime",
+    "title": "Top 10 Crime Web Series",
+    "description": "Crime dramas, investigations and unforgettable antiheroes.",
+    "series": [
+      "peaky-blinders",
+      "dark",
+      "the-boys"
+    ],
+    "published": true
+  },
+  {
+    "id": "action",
+    "title": "Top 10 Action Web Series",
+    "description": "High-stakes action, adventure and fantasy series.",
+    "series": [
+      "the-boys",
+      "the-witcher",
+      "the-last-of-us",
+      "house-of-the-dragon"
+    ],
+    "published": true
+  },
+  {
+    "id": "netflix",
+    "title": "Top 10 Netflix Series",
+    "description": "A curated selection of series available on Netflix. Availability varies by country.",
+    "series": [
+      "stranger-things",
+      "dark",
+      "squid-game",
+      "peaky-blinders",
+      "the-witcher",
+      "the-haunting-of-hill-house"
+    ],
+    "published": true
+  },
+  {
+    "id": "amazon-prime",
+    "title": "Top 10 Amazon Prime Series",
+    "description": "Series associated with Amazon Prime Video, subject to regional availability.",
+    "series": [
+      "the-boys"
+    ],
+    "published": true
+  },
+  {
+    "id": "international",
+    "title": "Top 10 International Series",
+    "description": "Standout stories from around the world, beyond a single language or market.",
+    "series": [
+      "dark",
+      "squid-game",
+      "peaky-blinders"
+    ],
+    "published": true
+  }
 ]
