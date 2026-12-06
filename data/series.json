@@ -37,12 +37,10 @@
         "character": "Mike Wheeler"
       }
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "featured": true,
     "published": true,
-    "seoTitle": "Stranger Things \u2014 SeriesHub",
+    "seoTitle": "Stranger Things — SeriesHub",
     "seoDescription": "Explore Stranger Things: story, cast, seasons, ratings and where to watch."
   },
   {
@@ -72,9 +70,7 @@
       "Baran bo Odar",
       "Jantje Friese"
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -100,9 +96,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "hbo-max"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -128,9 +122,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "amazon-prime"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -156,9 +148,7 @@
     "languages": [
       "Korean"
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -182,9 +172,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "other"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -209,9 +197,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "hbo-max"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -235,9 +221,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -260,9 +244,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "published": true
   },
   {
@@ -278,7 +260,7 @@
       "fantasy",
       "action"
     ],
-    "rating": 8.0,
+    "rating": 8,
     "ratingSource": "TMDB",
     "numberOfSeasons": 3,
     "countries": [
@@ -287,9 +269,7 @@
     "languages": [
       "English"
     ],
-    "platform": [
-      "netflix"
-    ],
+    "platform": [],
     "published": true
   }
 ]
