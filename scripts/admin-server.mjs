@@ -220,11 +220,36 @@ const tmdbGenreMap = {
 async function importTmdbSeries(id, credentials) {
   const base = `https://api.themoviedb.org/3/tv/${Number(id)}`;
   const query = credentials.key ? `?api_key=${encodeURIComponent(credentials.key)}` : '';
-  const [d, credits, videos] = await Promise.all([
+  const region = 'PK';
+  const [d, credits, videos, providerData] = await Promise.all([
     tmdbGet(`${base}${query}`, credentials),
     tmdbGet(`${base}/credits${query}`, credentials),
-    tmdbGet(`${base}/videos${query}`, credentials)
+    tmdbGet(`${base}/videos${query}`, credentials),
+    tmdbGet(`${base}/watch/providers${query}`, credentials)
   ]);
+  const regional = providerData.results?.[region] || null;
+  const providerGroups = ['flatrate', 'free', 'ads', 'rent', 'buy'];
+  const watchProviders = regional ? {
+    region,
+    link: regional.link || '',
+    providers: providerGroups.flatMap(type => (regional[type] || []).map(provider => ({
+      id: provider.provider_id,
+      name: provider.provider_name,
+      logoPath: provider.logo_path,
+      type
+    })))
+  } : { region, link: '', providers: [] };
+  const platformAliases = [
+    [/netflix/i, 'netflix'],
+    [/(amazon|prime video)/i, 'amazon-prime'],
+    [/disney\s*\+|disney plus/i, 'disney-plus'],
+    [/(hbo|max)/i, 'hbo-max'],
+    [/apple tv/i, 'apple-tv']
+  ];
+  const verifiedPlatforms = [...new Set(watchProviders.providers.map(provider => {
+    const match = platformAliases.find(([pattern]) => pattern.test(provider.name));
+    return match ? match[1] : 'other';
+  }))];
   const slug = d.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const trailer = videos.results?.find(v => v.site === 'YouTube' && v.type === 'Trailer')
     || videos.results?.find(v => v.site === 'YouTube' && v.type === 'Teaser');
@@ -242,7 +267,8 @@ async function importTmdbSeries(id, credentials) {
     crew: (credits.crew || []).filter(x => ['Director','Writer','Executive Producer'].includes(x.job)).slice(0,20).map(x => ({name:x.name,job:x.job,department:x.department})),
     productionCompanies: (d.production_companies || []).map(x => x.name),
     trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : undefined,
-    platform: [], featured: false, published: true, tmdbUpdatedAt: new Date().toISOString()
+    watchProviders, watchUrl: watchProviders.link || undefined,
+    platform: verifiedPlatforms, featured: false, published: true, tmdbUpdatedAt: new Date().toISOString()
   };
 }
 
@@ -428,6 +454,38 @@ const server = http.createServer(async (req, res) => {
         await save('rankings.json',rankings);
       }
       return send(res,200,{ok:true,imported:imported.length,totalSeries:existing.length,items:imported.map(s=>({id:s.tmdbId,title:s.title,slug:s.slug}))});
+    }
+
+    // Refresh every already-imported TMDB series with current metadata, trailers and Pakistan availability.
+    if (url.pathname === '/api/tmdb-sync-all' && req.method === 'POST') {
+      const credentials = getTmdbCredentials();
+      const existing = JSON.parse(await fs.readFile(path.join(dataDir, 'series.json'), 'utf8'));
+      const targets = existing.filter(item => Number.isInteger(Number(item.tmdbId)) && Number(item.tmdbId) > 0);
+      const refreshed = [];
+      for (let i = 0; i < targets.length; i += 3) {
+        const batch = await Promise.all(targets.slice(i, i + 3).map(item => importTmdbSeries(item.tmdbId, credentials)));
+        for (const item of batch) {
+          const current = existing.find(entry => Number(entry.tmdbId) === item.tmdbId);
+          if (!current) continue;
+          const preserved = {
+            slug: current.slug,
+            featured: current.featured || false,
+            published: current.published,
+            seoTitle: current.seoTitle,
+            seoDescription: current.seoDescription
+          };
+          Object.assign(current, item, preserved);
+          refreshed.push({ title: current.title, providers: current.watchProviders?.providers?.length || 0 });
+        }
+      }
+      await save('series.json', existing);
+      return send(res, 200, {
+        ok: true,
+        refreshed: refreshed.length,
+        totalSeries: existing.length,
+        region: 'PK',
+        items: refreshed
+      });
     }
 
     // Import one TV series with full TMDB details.
