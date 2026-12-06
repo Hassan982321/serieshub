@@ -375,7 +375,7 @@ const server = http.createServer(async (req, res) => {
       else if (kind === 'popular') endpoint = 'https://api.themoviedb.org/3/tv/popular';
       else if (kind === 'top-rated') endpoint = 'https://api.themoviedb.org/3/discover/tv?sort_by=vote_average.desc&vote_count.gte=500';
       else if (kind === 'genre' && genre) {
-        const genreIds = {action:'10759',comedy:'35',crime:'80',drama:'18',fantasy:'10765',mystery:'9648','science-fiction':'10765'};
+        const genreIds = {action:'10759',comedy:'35',crime:'80',drama:'18',fantasy:'10765',mystery:'9648','science-fiction':'10765',animation:'16',documentary:'99',family:'10751',kids:'10762',reality:'10764',western:'37','war-politics':'10768',soap:'10766'};
         if (!genreIds[genre]) throw new Error('This genre has no direct TMDB TV genre filter. Use the local genre ranking after importing more series.');
         endpoint = 'https://api.themoviedb.org/3/discover/tv?sort_by=vote_average.desc&vote_count.gte=100&with_genres='+genreIds[genre];
       } else throw new Error('Unsupported discovery category');
