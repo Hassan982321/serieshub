@@ -194,6 +194,50 @@ async function tmdbGet(url, credentials) {
   return json;
 }
 
+
+const tmdbGenreMap = {
+  'action & adventure': 'action',
+  action: 'action',
+  comedy: 'comedy',
+  crime: 'crime',
+  drama: 'drama',
+  mystery: 'mystery',
+  'sci-fi & fantasy': 'science-fiction',
+  'science fiction': 'science-fiction',
+  fantasy: 'fantasy',
+  horror: 'horror',
+  thriller: 'thriller'
+};
+
+async function importTmdbSeries(id, credentials) {
+  const base = `https://api.themoviedb.org/3/tv/${Number(id)}`;
+  const query = credentials.key ? `?api_key=${encodeURIComponent(credentials.key)}` : '';
+  const [d, credits, videos] = await Promise.all([
+    tmdbGet(`${base}${query}`, credentials),
+    tmdbGet(`${base}/credits${query}`, credentials),
+    tmdbGet(`${base}/videos${query}`, credentials)
+  ]);
+  const slug = d.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const trailer = videos.results?.find(v => v.site === 'YouTube' && v.type === 'Trailer')
+    || videos.results?.find(v => v.site === 'YouTube' && v.type === 'Teaser');
+  const genres = [...new Set((d.genres || []).map(g => tmdbGenreMap[g.name.toLowerCase()]).filter(Boolean))];
+  return {
+    id: `tmdb-${id}`, tmdbId: Number(id), slug, title: d.name,
+    originalTitle: d.original_name, overview: d.overview || '', tagline: d.tagline || '',
+    posterPath: d.poster_path, backdropPath: d.backdrop_path, releaseDate: d.first_air_date,
+    genres, rating: d.vote_average, ratingSource: 'TMDB', voteCount: d.vote_count || 0,
+    popularity: d.popularity || 0, numberOfSeasons: d.number_of_seasons,
+    numberOfEpisodes: d.number_of_episodes, countries: d.origin_country || [],
+    languages: [d.original_language || ''].filter(Boolean),
+    creators: (d.created_by || []).map(x => x.name),
+    cast: (credits.cast || []).slice(0, 20).map(x => ({id:x.id,name:x.name,character:x.character,profilePath:x.profile_path})),
+    crew: (credits.crew || []).filter(x => ['Director','Writer','Executive Producer'].includes(x.job)).slice(0,20).map(x => ({name:x.name,job:x.job,department:x.department})),
+    productionCompanies: (d.production_companies || []).map(x => x.name),
+    trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : undefined,
+    platform: [], featured: false, published: true, tmdbUpdatedAt: new Date().toISOString()
+  };
+}
+
 // Admin HTTP server.
 const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
@@ -320,84 +364,65 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // Import TV series details from TMDB.
+    // Discover current TV catalogue and official TMDB charts.
+    if (url.pathname === '/api/tmdb-discover' && req.method === 'GET') {
+      const credentials = getTmdbCredentials();
+      const kind = url.searchParams.get('kind') || 'weekly';
+      const page = Math.max(1, Math.min(5, Number(url.searchParams.get('page') || 1)));
+      const genre = url.searchParams.get('genre');
+      let endpoint;
+      if (kind === 'weekly') endpoint = 'https://api.themoviedb.org/3/trending/tv/week';
+      else if (kind === 'popular') endpoint = 'https://api.themoviedb.org/3/tv/popular';
+      else if (kind === 'top-rated') endpoint = 'https://api.themoviedb.org/3/tv/top_rated';
+      else if (kind === 'genre' && genre) {
+        const genreIds = {action:'10759',comedy:'35',crime:'80',drama:'18',fantasy:'10765',mystery:'9648','science-fiction':'10765'};
+        if (!genreIds[genre]) throw new Error('This genre has no direct TMDB TV genre filter. Use the local genre ranking after importing more series.');
+        endpoint = 'https://api.themoviedb.org/3/discover/tv?sort_by=vote_average.desc&vote_count.gte=100&with_genres='+genreIds[genre];
+      } else throw new Error('Unsupported discovery category');
+      const params = new URLSearchParams({language:'en-US',page:String(page),include_adult:'false'});
+      if (credentials.key) params.set('api_key',credentials.key);
+      const data = await tmdbGet(endpoint + (endpoint.includes('?') ? '&' : '?') + params.toString(), credentials);
+      return send(res,200,{kind,page,total_pages:data.total_pages||1,total_results:data.total_results||0,results:data.results||[]});
+    }
+
+    // Import a batch of real TMDB TV records into the local catalogue.
+    if (url.pathname === '/api/tmdb-import-many' && req.method === 'POST') {
+      const { ids, rankingId, rankingTitle, rankingDescription } = await readBody(req);
+      if (!Array.isArray(ids) || !ids.length || ids.length > 20) throw new Error('Choose between 1 and 20 series per import batch');
+      const credentials = getTmdbCredentials();
+      const imported = [];
+      for (let i=0;i<ids.length;i+=3) {
+        const batch = await Promise.all(ids.slice(i,i+3).map(id=>importTmdbSeries(id,credentials)));
+        imported.push(...batch);
+      }
+      const existing = JSON.parse(await fs.readFile(path.join(dataDir,'series.json'),'utf8'));
+      const byTmdbId = new Map(existing.map(s=>[Number(s.tmdbId),s]));
+      const bySlug = new Map(existing.map(s=>[s.slug,s]));
+      for (const item of imported) {
+        const old = byTmdbId.get(item.tmdbId) || bySlug.get(item.slug);
+        if (old) Object.assign(old,item,{platform:old.platform||[],published:true});
+        else existing.push(item);
+      }
+      await save('series.json',existing);
+      if (rankingId) {
+        const rankingFile = path.join(dataDir,'rankings.json');
+        const rankings = JSON.parse(await fs.readFile(rankingFile,'utf8'));
+        const idsForRanking = imported.slice(0,10).map(s=>s.slug);
+        const idx = rankings.findIndex(r=>r.id===rankingId);
+        const rank = {id:rankingId,title:rankingTitle||'Top 10 '+rankingId,description:rankingDescription||'Ranked using TMDB data. Updated '+new Date().toISOString().slice(0,10)+'.',series:idsForRanking,published:true,updatedAt:new Date().toISOString(),source:'TMDB'};
+        if (idx>=0) rankings[idx]={...rankings[idx],...rank};
+        else rankings.push(rank);
+        await save('rankings.json',rankings);
+      }
+      return send(res,200,{ok:true,imported:imported.length,totalSeries:existing.length,items:imported.map(s=>({id:s.tmdbId,title:s.title,slug:s.slug}))});
+    }
+
+    // Import one TV series with full TMDB details.
     if (url.pathname === '/api/tmdb-import' && req.method === 'POST') {
       const { id } = await readBody(req);
-
-      if (!id || !Number.isInteger(Number(id))) {
-        throw new Error('A valid TMDB series ID is required');
-      }
-
-      const credentials = getTmdbCredentials();
-      const base = `https://api.themoviedb.org/3/tv/${Number(id)}`;
-
-      const query = credentials.key
-        ? `?api_key=${encodeURIComponent(credentials.key)}`
-        : '';
-
-      const [d, credits, videos] = await Promise.all([
-        tmdbGet(`${base}${query}`, credentials),
-        tmdbGet(`${base}/credits${query}`, credentials),
-        tmdbGet(`${base}/videos${query}`, credentials)
-      ]);
-
-      const slug = d.name
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
-
-      const trailer = videos.results?.find(
-        v => v.site === 'YouTube' && v.type === 'Trailer'
-      );
-
-      const item = {
-        id: `tmdb-${id}`,
-        tmdbId: Number(id),
-        slug,
-        title: d.name,
-        originalTitle: d.original_name,
-        overview: d.overview || '',
-        tagline: d.tagline || '',
-        posterPath: d.poster_path,
-        backdropPath: d.backdrop_path,
-        releaseDate: d.first_air_date,
-        genres: (d.genres || []).map(g =>
-          g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-        ),
-        rating: d.vote_average,
-        ratingSource: 'TMDB',
-        numberOfSeasons: d.number_of_seasons,
-        numberOfEpisodes: d.number_of_episodes,
-        countries: d.origin_country || [],
-        languages: [d.original_language || ''].filter(Boolean),
-        creators: (d.created_by || []).map(x => x.name),
-        cast: (credits.cast || []).slice(0, 20).map(x => ({
-          id: x.id,
-          name: x.name,
-          character: x.character,
-          profilePath: x.profile_path
-        })),
-        crew: (credits.crew || [])
-          .filter(x =>
-            ['Director', 'Writer', 'Executive Producer'].includes(x.job)
-          )
-          .slice(0, 20)
-          .map(x => ({
-            name: x.name,
-            job: x.job,
-            department: x.department
-          })),
-        productionCompanies: (d.production_companies || []).map(x => x.name),
-        trailerUrl: trailer
-          ? `https://www.youtube.com/watch?v=${trailer.key}`
-          : undefined,
-        platform: [],
-        featured: false,
-        published: false
-      };
-
-      return send(res, 200, { item });
+      if (!id || !Number.isInteger(Number(id))) throw new Error('A valid TMDB series ID is required');
+      const item = await importTmdbSeries(id,getTmdbCredentials());
+      return send(res,200,{item});
     }
 
     // Unknown route.
