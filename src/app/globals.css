@@ -35,3 +35,10 @@
 .detail-copy .primary-btn,.detail-copy .secondary-btn{margin-top:8px}
 @media(max-width:900px){.poster-rail{grid-auto-columns:calc((100% - 51px)/4)}}
 @media(max-width:680px){.hero{min-height:530px;background-position:58% center}.hero-content{padding:65px 20px}.hero-indicator{right:20px;bottom:20px}.poster-rail{grid-auto-columns:calc((100% - 26px)/2);gap:13px;padding-bottom:12px}.section-heading{gap:12px}.browse-hint{display:none}.genre-tile{min-height:120px;padding:17px}.platform-label{font-size:8px}}
+
+/* Verified where-to-watch availability */
+.watch-availability{margin-top:18px;max-width:620px}
+.watch-provider-list{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 16px}
+.watch-provider{display:inline-flex;flex-direction:column;gap:4px;background:rgba(20,20,20,.92);border:1px solid #3b3b3b;border-radius:6px;padding:9px 12px;font-size:13px;font-weight:700}
+.watch-provider small{font-size:10px;font-weight:500;color:#aaa;text-transform:capitalize}
+.watch-credit{font-size:10px;color:#999;margin-top:9px}
