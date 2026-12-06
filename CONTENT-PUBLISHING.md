@@ -1,13 +1,22 @@
 # Content publishing workflow
 
 1. Run `npm run admin` and `npm run dev` in separate terminals.
-2. Open `/admin/` and connect to the local utility.
-3. Add a series manually or search/import it from TMDB. TMDB imports are drafts.
-4. Review title, synopsis, genres, country, cast, rating source, season count and platform.
-5. Add `watchUrl` only after manually confirming the official streaming destination. Never use unofficial episode sites.
-6. Set `published: true` when the entry is reviewed.
-7. Edit `rankings.json` independently. Keep the order you want; the first slug is rank 01. Use no more than ten positions.
-8. Save, then run `npm run validate`, `npm run typecheck` and `npm run build`.
-9. Commit and push to GitHub. Cloudflare Pages builds and publishes the updated static site.
+2. Open the local SeriesHub content studio and connect to the local utility.
+3. Add or edit series manually using verified sources.
+4. Review the title, synopsis, genres, country, cast, rating source, season count, artwork source and platform associations.
+5. Use a poster or backdrop only when it is the correct artwork and its source permits your intended use. Record the source and licence/permission notes in your content records or artwork source log.
+6. Add an official trailer URL only after confirming that it belongs to the selected series.
+7. Add an official watch URL only after confirming the destination and regional availability. Never link to unofficial episode piracy sites.
+8. Set `published: true` only after the entry has been reviewed.
+9. Edit `rankings.json` independently. Label hand-curated lists as SeriesHub editorial selections; do not describe them as official platform or live popularity charts. Lists can contain up to 50 entries.
+10. Save, then run `npm run validate`, `npm run typecheck`, `npm run lint` and `npm run build`.
+11. Commit and push to GitHub. Cloudflare Pages builds and publishes the updated static site.
 
-Changing JSON alone does not change the already deployed website. A new static build and deployment are required.
+Changing JSON alone does not update the deployed website. A new static build and deployment are required.
+
+## Data integrity
+
+- Never invent ratings, release dates, cast, creators, episode counts, trailers, posters or platform availability.
+- Leave unavailable facts blank or mark them as unverified.
+- Record ranking update dates and the editorial source.
+- Availability can vary by country and over time; include a region when known.
