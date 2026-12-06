@@ -34,3 +34,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
+
+export const metadata: Metadata = {
+  title: "SeriesHub",
+  description: "Discover the best TV shows and web series.",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
+};
