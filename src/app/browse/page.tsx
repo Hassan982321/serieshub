@@ -100,7 +100,7 @@ function BrowseContent() {
     {items.length > 0 && <div className="poster-grid">{items.map(item => <TmdbTitleCard key={`${type}-${item.id}`} item={{ ...item, media_type: type }}/>)}</div>}
     {loading && <div className="tmdb-loading"><span className="loading-pulse"/> Loading {page > 0 ? "more" : "titles"}…</div>}
     {!loading && !items.length && !error && <div className="empty-state">No titles found in this category.</div>}
-    {!loading && page >= totalPages && items.length > 0 && <p className="catalogue-note">You've reached the end of the available TMDB results.</p>}
+    {!loading && page >= totalPages && items.length > 0 && <p className="catalogue-note">You have reached the end of the available TMDB results.</p>}
     <div ref={sentinelRef} className="browse-scroll-sentinel" aria-hidden="true"/>
   </main>;
 }
