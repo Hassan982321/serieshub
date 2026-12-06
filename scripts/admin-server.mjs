@@ -435,7 +435,7 @@ const server = http.createServer(async (req, res) => {
       const usedSlugs = new Set(existing.map(s=>s.slug));
       for (const item of imported) {
         const old = byTmdbId.get(item.tmdbId) || bySlug.get(item.slug);
-        if (old) Object.assign(old,item,{platform:old.platform||[],published:true});
+        if (old) Object.assign(old,item,{slug:old.slug,platform:item.platform||[],published:true});
         else {
           if (usedSlugs.has(item.slug)) item.slug = `${item.slug}-${item.tmdbId}`;
           usedSlugs.add(item.slug);
