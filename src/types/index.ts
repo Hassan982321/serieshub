@@ -8,7 +8,7 @@ export interface Series {
   productionCompanies?: string[]; trailerUrl?: string; platform?: string[]; watchUrl?: string;
   featured?: boolean; published: boolean; seoTitle?: string; seoDescription?: string; addedAt?: string;
 }
-export interface Ranking { id: string; title: string; description: string; series: string[]; updatedAt?: string; published: boolean }
+export interface Ranking { id: string; title: string; description: string; series: string[]; updatedAt?: string; source?: string; published: boolean }
 export interface Genre { id: string; name: string; description: string }
 export interface Platform { id: string; name: string; description?: string; website?: string }
 export interface AdPlacement { enabled: boolean; code?: string; desktop?: boolean; mobile?: boolean }
