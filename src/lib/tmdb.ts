@@ -3,6 +3,7 @@ export const TMDB_IMAGE = "https://image.tmdb.org/t/p/";
 export type TmdbGenre = { id: number; name: string };
 export type TmdbTitle = {
   id: number;
+  media_type?: "tv" | "movie" | "person";
   name?: string;
   title?: string;
   original_name?: string;
@@ -10,6 +11,7 @@ export type TmdbTitle = {
   overview?: string;
   poster_path?: string | null;
   backdrop_path?: string | null;
+  profile_path?: string | null;
   first_air_date?: string;
   release_date?: string;
   vote_average?: number;
@@ -29,11 +31,33 @@ export type TmdbTitle = {
   similar?: { results?: TmdbTitle[] };
 };
 export type TmdbResponse<T> = { page: number; total_pages: number; total_results: number; results: T[] };
+export type TmdbWatchProvider = {
+  provider_id: number;
+  provider_name: string;
+  logo_path: string;
+  display_priority: number;
+};
+export type TmdbWatchRegion = {
+  link?: string;
+  flatrate?: TmdbWatchProvider[];
+  rent?: TmdbWatchProvider[];
+  buy?: TmdbWatchProvider[];
+  free?: TmdbWatchProvider[];
+  ads?: TmdbWatchProvider[];
+};
+export type TmdbWatchProvidersResponse = {
+  id: number;
+  results: Record<string, TmdbWatchRegion>;
+};
 
 export function titleOf(item: TmdbTitle) { return item.name || item.title || item.original_name || item.original_title || "Untitled"; }
 export function yearOfTmdb(item: TmdbTitle) { return (item.first_air_date || item.release_date || "").slice(0, 4); }
 export function posterOf(path?: string | null, size = "w500") { return path ? TMDB_IMAGE + size + path : ""; }
 export function scoreOf(item: TmdbTitle) { return item.vote_average ? item.vote_average.toFixed(1) : "NR"; }
+export function mediaTypeOf(item: TmdbTitle): "tv" | "movie" {
+  if (item.media_type === "tv" || item.media_type === "movie") return item.media_type;
+  return item.name || item.first_air_date ? "tv" : "movie";
+}
 
 export async function tmdb<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const url = new URL("/api/tmdb/" + path.replace(/^\/+/, ""), window.location.origin);
