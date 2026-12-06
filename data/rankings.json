@@ -20,8 +20,8 @@
   },
   {
     "id": "this-week",
-    "title": "Weekly Watchlist — refresh with TMDB",
-    "description": "Starter editorial watchlist only. Open SeriesHub Studio → TMDB Discovery → Trending this week to replace this with current TMDB weekly trending results.",
+    "title": "Top 10 Series This Week — Editorial Picks",
+    "description": "Starter editorial watchlist only. Open SeriesHub Studio → Manually curated by SeriesHub editors.",
     "series": [
       "stranger-things",
       "dark",
@@ -34,11 +34,12 @@
       "the-haunting-of-hill-house",
       "the-walking-dead"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "this-month",
-    "title": "Top 10 Web Series This Month",
+    "title": "Top 10 Series This Month — Editorial Picks",
     "description": "A hand-curated monthly watchlist, updated by the SeriesHub editors.",
     "series": [
       "the-last-of-us",
@@ -47,7 +48,8 @@
       "dark",
       "the-boys"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "horror",
@@ -59,7 +61,8 @@
       "stranger-things",
       "dark"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "thriller",
@@ -71,7 +74,8 @@
       "the-last-of-us",
       "the-boys"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "crime",
@@ -82,7 +86,8 @@
       "dark",
       "the-boys"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "action",
@@ -94,7 +99,8 @@
       "the-last-of-us",
       "house-of-the-dragon"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "netflix",
@@ -108,7 +114,8 @@
       "the-witcher",
       "the-haunting-of-hill-house"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "amazon-prime",
@@ -117,7 +124,8 @@
     "series": [
       "the-boys"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   },
   {
     "id": "international",
@@ -128,6 +136,7 @@
       "squid-game",
       "peaky-blinders"
     ],
-    "published": true
+    "published": true,
+    "source": "SeriesHub editorial selection"
   }
 ]
