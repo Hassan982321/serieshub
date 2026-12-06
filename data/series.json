@@ -67,7 +67,9 @@
     ],
     "availabilityRegion": "Pakistan",
     "catalogueSource": "Netflix Pakistan title page; release, seasons, synopsis, creators and cast checked against the official listing.",
-    "factCheckedAt": "2026-12-06"
+    "factCheckedAt": "2026-12-06",
+    "trailerUrl": "https://www.youtube.com/watch?v=b9EkMc79ZSU",
+    "trailerSource": "Netflix verified YouTube channel — official final trailer"
   },
   {
     "id": "s2",
@@ -122,7 +124,9 @@
       {
         "name": "Mark Waschke"
       }
-    ]
+    ],
+    "trailerUrl": "https://www.youtube.com/watch?v=cq2iTHoLrt0",
+    "trailerSource": "Netflix verified YouTube channel — Season 3 official trailer"
   },
   {
     "id": "s3",
@@ -149,7 +153,9 @@
     ],
     "availabilityRegion": "Pakistan",
     "catalogueSource": "HBO official series catalogue and HBO Max Pakistan sitemap list the title; direct Pakistan watch destination not confirmed.",
-    "factCheckedAt": "2026-12-06"
+    "factCheckedAt": "2026-12-06",
+    "trailerUrl": "https://www.youtube.com/watch?v=_zHPsmXCjB0",
+    "trailerSource": "HBO Max verified YouTube channel — Season 2 official trailer"
   },
   {
     "id": "s4",
@@ -190,7 +196,9 @@
       {
         "name": "Antony Starr"
       }
-    ]
+    ],
+    "trailerUrl": "https://www.youtube.com/watch?v=XNQbH1SDPRk",
+    "trailerSource": "Prime Video verified YouTube channel — final season official trailer"
   },
   {
     "id": "s5",
@@ -232,7 +240,9 @@
       {
         "name": "Yim Si-wan"
       }
-    ]
+    ],
+    "trailerUrl": "https://www.youtube.com/watch?v=zgGTVaG2UiQ",
+    "trailerSource": "Netflix verified YouTube channel — Season 3 official trailer"
   },
   {
     "id": "s6",
@@ -282,7 +292,9 @@
     ],
     "availabilityRegion": "Pakistan",
     "catalogueSource": "HBO official series page and HBO Max Pakistan sitemap list the title; direct Pakistan watch destination not confirmed.",
-    "factCheckedAt": "2026-12-06"
+    "factCheckedAt": "2026-12-06",
+    "trailerUrl": "https://www.youtube.com/watch?v=YN2H_sKcmGw",
+    "trailerSource": "HBO Max verified YouTube channel — Season 2 official trailer"
   },
   {
     "id": "s8",
@@ -426,7 +438,9 @@
     ],
     "availabilityRegion": "Pakistan",
     "catalogueSource": "Official Netflix title page and Netflix Pakistan TV catalogue; verify season count separately before updating.",
-    "factCheckedAt": "2026-12-06"
+    "factCheckedAt": "2026-12-06",
+    "trailerUrl": "https://www.youtube.com/watch?v=HK9dU6JIroU",
+    "trailerSource": "Netflix verified YouTube channel — Season 4 official trailer"
   },
   {
     "id": "catalogue-vincenzo",
