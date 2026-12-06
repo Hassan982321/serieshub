@@ -222,7 +222,7 @@ function platformSlug(name) {
     [/^netflix$/i, 'netflix'],
     [/amazon|prime video/i, 'amazon-prime'],
     [/disney\s*\+|disney plus/i, 'disney-plus'],
-    [/^(hbo|max)(\\s|$)/i, 'hbo-max'],
+    [/^(hbo|max)(\s|$)/i, 'hbo-max'],
     [/apple tv/i, 'apple-tv']
   ];
   const match = aliases.find(([pattern]) => pattern.test(name));
