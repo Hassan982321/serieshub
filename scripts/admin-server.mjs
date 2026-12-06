@@ -222,7 +222,7 @@ function platformSlug(name) {
     [/^netflix$/i, 'netflix'],
     [/amazon|prime video/i, 'amazon-prime'],
     [/disney\s*\+|disney plus/i, 'disney-plus'],
-    [/^hbo|max$/i, 'hbo-max'],
+    [/^(hbo|max)(\\s|$)/i, 'hbo-max'],
     [/apple tv/i, 'apple-tv']
   ];
   const match = aliases.find(([pattern]) => pattern.test(name));
@@ -468,7 +468,7 @@ const server = http.createServer(async (req, res) => {
       if (rankingId) {
         const rankingFile = path.join(dataDir,'rankings.json');
         const rankings = JSON.parse(await fs.readFile(rankingFile,'utf8'));
-        const idsForRanking = imported.slice(0,10).map(s=>s.slug);
+        const idsForRanking = imported.slice(0,10).map(s=>existing.find(entry=>Number(entry.tmdbId)===s.tmdbId)?.slug || s.slug);
         const idx = rankings.findIndex(r=>r.id===rankingId);
         const rank = {id:rankingId,title:rankingTitle||'Top 10 '+rankingId,description:rankingDescription||'Ranked using TMDB data. Updated '+new Date().toISOString().slice(0,10)+'.',series:idsForRanking,published:true,updatedAt:new Date().toISOString(),source:'TMDB'};
         if (idx>=0) rankings[idx]={...rankings[idx],...rank};
