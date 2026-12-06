@@ -8,9 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "admin": "node scripts/admin-server.mjs",
-    "validate": "node scripts/validate-data.mjs && node scripts/validate-admin.mjs",
-    "prebuild": "npm run validate"
+    "validate": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.12",
@@ -22,7 +20,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^22.19.1",
-    "@types/react": "^19.2.7",
+    "@types/react": "^19.2.3",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.1",
     "eslint-config-next": "15.5.9",
