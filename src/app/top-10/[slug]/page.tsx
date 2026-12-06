@@ -8,7 +8,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const label = liveSlugs.includes(slug) ? slug.replaceAll("-", " ") : "Top 10";
+  const label = liveSlugs.includes(slug) ? slug.replace(/-/g, " ") : "Top 10";
   return { title: label, description: "Live entertainment rankings powered by TMDB.", alternates: { canonical: `/top-10/${slug}/` } };
 }
 export default async function RankingPage({ params }: { params: Promise<{ slug: string }> }) {
