@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="page-shell" aria-label="Loading content"><div className="section-heading"><h2>Loading SeriesHub…</h2></div><div className="poster-grid">{Array.from({length:10},(_,i)=><div key={i}><div className="skeleton-poster"/><div className="skeleton-line"/><div className="skeleton-line short"/></div>)}</div></main>}

@@ -1,0 +1,6 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Menu, Search, X } from 'lucide-react';
+import { publishedSeries } from '@/lib/content/data';
+export function Header(){const [open,setOpen]=useState(false);const [query,setQuery]=useState('');return <header className="site-header"><div className="nav-inner"><Link href="/" className="brand"><span className="brand-mark">S</span><span>SERIES<span className="brand-red">HUB</span></span></Link><nav className={open?'main-nav nav-open':'main-nav'}><Link href="/">Home</Link><Link href="/top-10/this-week/">Top 10</Link><Link href="/genre/horror/">Genres</Link><Link href="/platform/netflix/">Platforms</Link><Link href="/about/">About</Link></nav><form className="nav-search" action="/search/"><Search size={17}/><input name="q" list="series-suggestions" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search series..." aria-label="Search series"/><datalist id="series-suggestions">{publishedSeries.map(item=><option key={item.id} value={item.title}/>)}</datalist><button type="submit" aria-label="Submit search">Search</button></form><button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></div></header>}

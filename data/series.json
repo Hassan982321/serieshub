@@ -1,0 +1,295 @@
+[
+  {
+    "id": "s1",
+    "tmdbId": 66732,
+    "slug": "stranger-things",
+    "title": "Stranger Things",
+    "originalTitle": "Stranger Things",
+    "overview": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, supernatural forces and one strange little girl.",
+    "tagline": "The world is turning upside down.",
+    "posterPath": "/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg",
+    "backdropPath": "/56v2KjBlU4XaOv9rVYEQypROD7P.jpg",
+    "releaseDate": "2016-07-15",
+    "genres": [
+      "drama",
+      "fantasy",
+      "mystery"
+    ],
+    "rating": 8.6,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 5,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "creators": [
+      "The Duffer Brothers"
+    ],
+    "cast": [
+      {
+        "name": "Millie Bobby Brown",
+        "character": "Eleven"
+      },
+      {
+        "name": "Finn Wolfhard",
+        "character": "Mike Wheeler"
+      }
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "featured": true,
+    "published": true,
+    "seoTitle": "Stranger Things \u2014 SeriesHub",
+    "seoDescription": "Explore Stranger Things: story, cast, seasons, ratings and where to watch."
+  },
+  {
+    "id": "s2",
+    "tmdbId": 70523,
+    "slug": "dark",
+    "title": "Dark",
+    "overview": "A missing child sets four families on a frantic hunt for answers as they uncover a mind-bending mystery that spans generations.",
+    "posterPath": "/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+    "backdropPath": "/5LoHuHWA4H8jElFlZYtF3zLgG7Y.jpg",
+    "releaseDate": "2017-12-01",
+    "genres": [
+      "crime",
+      "drama",
+      "mystery"
+    ],
+    "rating": 8.4,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 3,
+    "countries": [
+      "Germany"
+    ],
+    "languages": [
+      "German"
+    ],
+    "creators": [
+      "Baran bo Odar",
+      "Jantje Friese"
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "published": true
+  },
+  {
+    "id": "s3",
+    "tmdbId": 100088,
+    "slug": "the-last-of-us",
+    "title": "The Last of Us",
+    "overview": "Twenty years after modern civilization has been destroyed, a hardened survivor is tasked with escorting a teenage girl across a dangerous world.",
+    "posterPath": "/uKvVjHNqB5VmOrAvSOVpJcK2ei9.jpg",
+    "backdropPath": "/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg",
+    "releaseDate": "2023-01-15",
+    "genres": [
+      "drama",
+      "action",
+      "science-fiction"
+    ],
+    "rating": 8.5,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 2,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "hbo-max"
+    ],
+    "published": true
+  },
+  {
+    "id": "s4",
+    "tmdbId": 76479,
+    "slug": "the-boys",
+    "title": "The Boys",
+    "overview": "A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers.",
+    "posterPath": "/stTEycfG9928HYGEISBFaG1ngjM.jpg",
+    "backdropPath": "/mGVrXeIjyecj6TKmwPVpHlscEmw.jpg",
+    "releaseDate": "2019-07-25",
+    "genres": [
+      "action",
+      "comedy",
+      "crime"
+    ],
+    "rating": 8.4,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 4,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "amazon-prime"
+    ],
+    "published": true
+  },
+  {
+    "id": "s5",
+    "tmdbId": 93405,
+    "slug": "squid-game",
+    "title": "Squid Game",
+    "overview": "Hundreds of cash-strapped contestants accept an invitation to compete in children's games for a tempting prize, but the stakes are deadly.",
+    "posterPath": "/dDlEmu3EZ0Pgg93K2SVNLCjCSvE.jpg",
+    "backdropPath": "/2meX1nMdScFOoV4370rqHWKmXhY.jpg",
+    "releaseDate": "2021-09-17",
+    "genres": [
+      "drama",
+      "mystery",
+      "thriller"
+    ],
+    "rating": 7.9,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 3,
+    "countries": [
+      "South Korea"
+    ],
+    "languages": [
+      "Korean"
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "published": true
+  },
+  {
+    "id": "s6",
+    "tmdbId": 764,
+    "slug": "the-walking-dead",
+    "title": "The Walking Dead",
+    "overview": "In a world ruled by the dead, a group of survivors struggle to stay alive under the threat of both walkers and other humans.",
+    "releaseDate": "2010-10-31",
+    "genres": [
+      "drama",
+      "horror",
+      "thriller"
+    ],
+    "rating": 8.1,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 11,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "other"
+    ],
+    "published": true
+  },
+  {
+    "id": "s7",
+    "tmdbId": 94997,
+    "slug": "house-of-the-dragon",
+    "title": "House of the Dragon",
+    "overview": "The Targaryen dynasty is at the height of its power, with dragons and rivalries shaping the fate of the realm.",
+    "posterPath": "/z2yahl2uefxDCl0nogcRBstwruJ.jpg",
+    "releaseDate": "2022-08-21",
+    "genres": [
+      "drama",
+      "fantasy",
+      "action"
+    ],
+    "rating": 8.3,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 2,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "hbo-max"
+    ],
+    "published": true
+  },
+  {
+    "id": "s8",
+    "tmdbId": 76421,
+    "slug": "the-haunting-of-hill-house",
+    "title": "The Haunting of Hill House",
+    "overview": "Flashbacks and present-day encounters tell the story of siblings whose paranormal experiences at Hill House continue to haunt them.",
+    "releaseDate": "2018-10-12",
+    "genres": [
+      "drama",
+      "horror",
+      "mystery"
+    ],
+    "rating": 8.1,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 1,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "published": true
+  },
+  {
+    "id": "s9",
+    "tmdbId": 110492,
+    "slug": "peaky-blinders",
+    "title": "Peaky Blinders",
+    "overview": "A gangster family epic set in Birmingham, England, following a crime boss and his ambitious family.",
+    "releaseDate": "2013-09-12",
+    "genres": [
+      "crime",
+      "drama"
+    ],
+    "rating": 8.5,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 6,
+    "countries": [
+      "United Kingdom"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "published": true
+  },
+  {
+    "id": "s10",
+    "tmdbId": 71912,
+    "slug": "the-witcher",
+    "title": "The Witcher",
+    "overview": "Geralt of Rivia, a mutated monster hunter, struggles to find his place in a world where people often prove more wicked than beasts.",
+    "posterPath": "/cZ0d3rtvXPVvuiX22sP79K3Hmjz.jpg",
+    "releaseDate": "2019-12-20",
+    "genres": [
+      "drama",
+      "fantasy",
+      "action"
+    ],
+    "rating": 8.0,
+    "ratingSource": "TMDB",
+    "numberOfSeasons": 3,
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "platform": [
+      "netflix"
+    ],
+    "published": true
+  }
+]

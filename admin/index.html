@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeriesHub Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px 30px;background:#181818;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}.logo span{color:#e50914}
+main{max-width:1200px;margin:35px auto;padding:0 20px}
+h1{font-size:27px;margin-bottom:8px}
+.muted{color:#999;font-size:14px}
+.panel{background:#191919;border:1px solid #333;border-radius:10px;padding:22px;margin-top:25px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+select,button,.file-label{padding:12px 16px;border-radius:6px;border:1px solid #444;background:#252525;color:white;font-size:14px}
+select{min-width:220px}
+button,.file-label{cursor:pointer}
+button.primary{background:#e50914;border-color:#e50914}
+button:hover,.file-label:hover{opacity:.85}
+textarea{width:100%;height:480px;background:#101010;color:#b8e6b8;border:1px solid #444;border-radius:7px;padding:16px;font:14px/1.6 Consolas,monospace;resize:vertical}
+.status{margin-top:14px;color:#aaa;font-size:14px;min-height:20px}
+.status.error{color:#ff7777}.status.success{color:#7cdb91}
+input[type=file]{display:none}
+footer{color:#777;text-align:center;padding:30px;font-size:13px}
+@media(max-width:600px){header{padding:18px}.toolbar>*{width:100%}select{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Series<span>Hub</span> Admin</div>
+  <div class="muted">Local content manager</div>
+</header>
+
+<main>
+  <h1>Content Dashboard</h1>
+  <div class="muted">Manage your SeriesHub website content and rankings.</div>
+
+  <section class="panel">
+    <h3>Content editor</h3>
+    <div class="muted">Choose a JSON file, edit its content, and save your changes.</div>
+
+    <div class="toolbar">
+      <select id="fileSelect">
+        <option value="series.json">Series</option>
+        <option value="rankings.json">Rankings</option>
+        <option value="genres.json">Genres</option>
+        <option value="platforms.json">Platforms</option>
+        <option value="advertisements.json">Advertisements</option>
+        <option value="settings.json">Settings</option>
+      </select>
+      <button onclick="loadFile()">Load file</button>
+      <button class="primary" onclick="saveFile()">Save changes</button>
+      <button onclick="formatJson()">Format JSON</button>
+    </div>
+
+    <textarea id="editor" spellcheck="false" placeholder="Select a file and click Load file..."></textarea>
+
+    <div class="toolbar">
+      <button onclick="exportData()">Export all content</button>
+      <label class="file-label" for="importFile">Import backup</label>
+      <input id="importFile" type="file" accept=".json,application/json">
+    </div>
+    <div id="status" class="status">Connecting to local admin server...</div>
+  </section>
+</main>
+
+<footer>SeriesHub Admin · Local development utility</footer>
+
+<script>
+const editor = document.getElementById('editor');
+const fileSelect = document.getElementById('fileSelect');
+const statusBox = document.getElementById('status');
+
+function status(message,type=''){
+  statusBox.textContent=message;
+  statusBox.className='status '+type;
+}
+
+async function api(url,options={}){
+  const response=await fetch(url,options);
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Request failed');
+  return data;
+}
+
+async function checkServer(){
+  try{
+    const data=await api('/api/health');
+    status(data.ok?'Connected to SeriesHub admin server.':'Server unavailable.',data.ok?'success':'error');
+    await loadFile();
+  }catch(error){
+    status(error.message,'error');
+  }
+}
+
+async function loadFile(){
+  try{
+    status('Loading file...');
+    const data=await api('/api/files');
+    const name=fileSelect.value;
+    editor.value=JSON.stringify(data.files[name],null,2);
+    status(name+' loaded successfully.','success');
+  }catch(error){
+    status(error.message,'error');
+  }
+}
+
+async function saveFile(){
+  try{
+    const value=JSON.parse(editor.value);
+    const name=fileSelect.value;
+    status('Saving '+name+'...');
+    const result=await api('/api/save',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,value})
+    });
+    status(result.message,'success');
+  }catch(error){
+    status('Save failed: '+error.message,'error');
+  }
+}
+
+function formatJson(){
+  try{
+    editor.value=JSON.stringify(JSON.parse(editor.value),null,2);
+    status('JSON formatted successfully.','success');
+  }catch(error){
+    status('Invalid JSON: '+error.message,'error');
+  }
+}
+
+function exportData(){
+  window.location.href='/api/export';
+}
+
+document.getElementById('importFile').addEventListener('change',async(event)=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  try{
+    const payload=JSON.parse(await file.text());
+    const files=payload.files||payload;
+    if(!confirm('Import content and replace the matching JSON files? Backups will be created.'))return;
+    status('Importing content...');
+    const result=await api('/api/import',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({files})
+    });
+    status(result.message,'success');
+    await loadFile();
+  }catch(error){
+    status('Import failed: '+error.message,'error');
+  }finally{
+    event.target.value='';
+  }
+});
+
+checkServer();
+</script>
+</body>
+</html>
