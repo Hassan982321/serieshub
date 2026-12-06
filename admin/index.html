@@ -10,10 +10,31 @@
 </style></head>
 <body><div class="app">
 <aside class="side"><div class="brand">SERIES<b>HUB</b> STUDIO</div><nav class="nav">
-<button class="active" data-view="overview">▦ Overview</button><button data-view="series">▣ Series library</button><button data-view="rankings">🏆 Top 10 manager</button><button data-view="genres">◈ Genres</button><button data-view="platforms">▤ Platforms</button><button data-view="settings">⚙ Settings</button>
+<button class="active" data-view="overview">▦ Overview</button><button data-view="discovery">✦ TMDB Discovery</button><button data-view="series">▣ Series library</button><button data-view="rankings">🏆 Top 10 manager</button><button data-view="genres">◈ Genres</button><button data-view="platforms">▤ Platforms</button><button data-view="settings">⚙ Settings</button>
 </nav><div class="side-note">LOCAL CONTENT STUDIO<br>Changes save to your project data files. Run a new build and deploy to publish them online.</div></aside>
 <main class="main"><div class="top"><div><div class="muted" style="font-size:11px;letter-spacing:2px;text-transform:uppercase">SeriesHub control room</div><h1 id="pageTitle">Overview</h1></div><div class="row"><span id="connection" class="status">Connecting…</span><button class="btn" onclick="refresh()">↻ Refresh</button></div></div>
 <section id="overview" class="view"><div class="cards" id="stats"></div><div class="panel"><div class="section-title"><h2>Quick actions</h2><span class="pill green">Local only</span></div><div class="row"><button class="btn primary" onclick="show('series');openEditor()">＋ Add a series</button><button class="btn" onclick="show('rankings')">Manage Top 10</button><button class="btn" onclick="exportData()">Export backup</button></div><p class="hint">Use the Series Library to add a title from TMDB or edit existing information. Select genres and streaming services using checkboxes. No JSON editing required.</p></div><div class="panel"><h2>Recently added / updated</h2><div id="recent"></div></div></section>
+<section id="discovery" class="view hidden">
+ <div class="panel">
+  <div class="section-title"><h2>Real TV catalogue from TMDB</h2><span class="pill green">Live TMDB source</span></div>
+  <p class="hint">Fetch real TV-series records from TMDB. Choose a source, review the results, then import up to 20 titles at a time. Imported titles include official TMDB synopsis, artwork, rating, vote count, release date, seasons, episodes, cast, creators and trailer when supplied by TMDB. Streaming platforms are left unassigned until you verify them.</p>
+  <div class="toolbar">
+   <button class="btn primary" onclick="loadDiscovery('weekly')">Trending this week</button>
+   <button class="btn" onclick="loadDiscovery('top-rated')">Top rated</button>
+   <button class="btn" onclick="loadDiscovery('popular')">Popular series</button>
+   <select id="discoverGenre" class="searchbox" style="max-width:190px"><option value="action">Action</option><option value="comedy">Comedy</option><option value="crime">Crime</option><option value="drama">Drama</option><option value="fantasy">Fantasy / Sci-Fi</option><option value="mystery">Mystery</option><option value="science-fiction">Science Fiction</option></select>
+   <button class="btn" onclick="loadDiscovery('genre')">Discover genre</button>
+  </div>
+  <div class="row" style="justify-content:space-between;margin:14px 0"><span id="discoverStatus" class="hint">Choose a source to load live TMDB results.</span><button class="btn primary" onclick="importSelectedDiscovery()">Import selected titles</button></div>
+  <div id="discoverResults"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" onclick="changeDiscoveryPage(-1)">← Previous</button><span id="discoverPage" class="hint">Page 1</span><button class="btn" onclick="changeDiscoveryPage(1)">Next →</button></div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h2>Build genre Top 10 lists</h2><button class="btn primary" onclick="rebuildGenreRankings()">Rebuild from imported real ratings</button></div>
+  <p class="hint">Creates genre rankings from your imported catalogue using TMDB ratings and vote counts. A category only fills with series that have actually been imported and tagged with that genre. TMDB's TV genre filters do not provide a dedicated Horror category, so horror titles need accurate editorial genre tags before appearing here.</p>
+  <div id="rankingBuildStatus" class="hint">Import more titles first, then rebuild rankings.</div>
+ </div>
+</section>
 <section id="series" class="view hidden"><div class="panel"><div class="section-title"><h2>Series library</h2><button class="btn primary" onclick="openEditor()">＋ Add series</button></div><div class="toolbar"><input id="seriesSearch" class="searchbox" placeholder="Search titles…" oninput="renderSeries()"><select id="pubFilter" class="searchbox" style="max-width:180px" onchange="renderSeries()"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Drafts</option></select></div><div class="tablewrap"><table><thead><tr><th>Series</th><th>Genres</th><th>Platforms</th><th>Status</th><th>Actions</th></tr></thead><tbody id="seriesRows"></tbody></table></div></div>
 <div id="editor" class="panel hidden"><div class="section-title"><h2 id="editorTitle">Add series</h2><button class="btn ghost" onclick="closeEditor()">✕ Close</button></div><div class="row" style="align-items:flex-start"><div><img id="posterPreview" class="preview" src="/images/poster-fallback.svg"></div><div style="flex:1;min-width:220px"><div class="field"><label>Find a real series on TMDB</label><div class="row"><input id="tmdbQuery" class="searchbox" placeholder="e.g. The Last of Us" style="flex:1"><button class="btn" onclick="searchTmdb()">Search TMDB</button></div></div><div id="tmdbResults"></div><p class="hint">TMDB import fills synopsis, artwork, rating, cast, seasons, episodes and trailer when available. Review platform availability before publishing.</p></div></div>
 <div class="grid2"><div class="field"><label>Series title *</label><input id="f-title" required></div><div class="field"><label>URL slug</label><input id="f-slug" placeholder="series-title"></div></div>
@@ -35,7 +56,7 @@ const API='';let files={},editingId=null,activeView='overview',draftItem=null;
 const $=id=>document.getElementById(id);
 async function api(path,options){const r=await fetch(API+'/api/'+path,options||{});const j=await r.json();if(!r.ok)throw new Error(j.error||'Request failed');return j}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2800)}
-function show(view){activeView=view;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(view).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('pageTitle').textContent=({overview:'Overview',series:'Series library',rankings:'Top 10 manager',genres:'Genres',platforms:'Platforms',settings:'Settings'})[view];if(view==='series')renderSeries();if(view==='rankings')renderRankingSelect();if(view==='genres'||view==='platforms')renderCategories(view);if(view==='settings')loadSettings()}
+function show(view){activeView=view;document.querySelectorAll('.view').forEach(x=>x.classList.add('hidden'));$(view).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('pageTitle').textContent=({overview:'Overview',discovery:'TMDB Discovery',series:'Series library',rankings:'Top 10 manager',genres:'Genres',platforms:'Platforms',settings:'Settings'})[view];if(view==='series')renderSeries();if(view==='rankings')renderRankingSelect();if(view==='genres'||view==='platforms')renderCategories(view);if(view==='settings')loadSettings()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 async function refresh(){try{files=(await api('files')).files;$('connection').textContent='● Connected to local content';$('connection').style.color='#8be0b4';renderOverview();renderSeries();renderRankingSelect();}catch(e){$('connection').textContent='● '+e.message;$('connection').style.color='#ff8f98'}}
 function saveFile(name,value){return api('save',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,value})})}
@@ -68,6 +89,49 @@ async function addCategory(kind){const name=prompt('New '+(kind==='genres'?'genr
 async function deleteCategory(kind,i){const key=kind+'.json',a=[...files[key]];if(!confirm('Delete '+a[i].name+'?'))return;a.splice(i,1);await saveFile(key,a);files[key]=a;renderCategories(kind);renderChecks();toast('Category deleted')}
 function loadSettings(){const s=files['settings.json']||{};$('siteName').value=s.name||'';$('siteTagline').value=s.tagline||'';$('siteSeo').value=s.seoTitle||'';$('siteDescription').value=s.seoDescription||''}
 async function saveSettings(){const s={...files['settings.json'],name:$('siteName').value,tagline:$('siteTagline').value,seoTitle:$('siteSeo').value,seoDescription:$('siteDescription').value};try{await saveFile('settings.json',s);files['settings.json']=s;toast('Settings saved.')}catch(e){toast(e.message)}}
+
+let discoveryKind='weekly',discoveryPage=1,discoveryItems=[];
+async function loadDiscovery(kind,page=1){
+ discoveryKind=kind;discoveryPage=page;
+ const genre=$('discoverGenre').value;
+ $('discoverStatus').textContent='Loading verified TMDB records…';
+ $('discoverResults').innerHTML='<p class="hint">Loading…</p>';
+ try{
+  const j=await api('tmdb-discover?kind='+encodeURIComponent(kind)+'&page='+page+(kind==='genre'?'&genre='+encodeURIComponent(genre):''));
+  discoveryItems=j.results||[];
+  $('discoverStatus').textContent=(j.total_results||discoveryItems.length)+' TMDB results · Select titles to import';
+  $('discoverPage').textContent='Page '+page+' of '+(j.total_pages||1);
+  $('discoverResults').innerHTML=discoveryItems.map((x,i)=>'<label class="result"><input type="checkbox" class="discover-check" data-index="'+i+'" '+(i<10?'checked':'')+'><img src="'+(x.poster_path?'https://image.tmdb.org/t/p/w185'+x.poster_path:'/images/poster-fallback.svg')+'"><span class="grow"><b>'+esc(x.name||x.original_name)+'</b><span class="hint" style="display:block">'+esc((x.first_air_date||'').slice(0,4))+' · TMDB '+Number(x.vote_average||0).toFixed(1)+' · '+Number(x.vote_count||0)+' votes</span></span><span class="pill">'+esc((x.origin_country||[]).join(', ')||'TV series')+'</span></label>').join('')||'<p class="empty">No results for this source.</p>';
+ }catch(e){$('discoverStatus').textContent=e.message;$('discoverResults').innerHTML='<p class="hint">Check your TMDB API credentials in .env.local, then restart the admin server.</p>'}
+}
+function changeDiscoveryPage(delta){const next=discoveryPage+delta;if(next<1)return;loadDiscovery(discoveryKind,next)}
+async function importSelectedDiscovery(){
+ const ids=[...document.querySelectorAll('.discover-check:checked')].map(x=>discoveryItems[Number(x.dataset.index)]?.id).filter(Boolean);
+ if(!ids.length)return toast('Select at least one title');
+ if(ids.length>20)return toast('Import up to 20 titles per batch');
+ let rankingId='',rankingTitle='',rankingDescription='';
+ if(discoveryKind==='weekly'){rankingId='this-week';rankingTitle='Top 10 Trending TV Series This Week';rankingDescription='Current weekly trending TV series from TMDB. Refreshed '+new Date().toISOString().slice(0,10)+'.';}
+ if(discoveryKind==='top-rated'){rankingId='overall';rankingTitle='Top 10 Highest Rated TV Series';rankingDescription='TMDB top-rated TV series. Based on TMDB ratings; vote totals may change.';}
+ if(discoveryKind==='genre'){rankingId=$('discoverGenre').value;rankingTitle='Top 10 '+rankingId.replace(/-/g,' ')+' TV Series';rankingDescription='TMDB genre discovery sorted by rating with a minimum vote threshold.';}
+ $('discoverStatus').textContent='Importing full details for '+ids.length+' titles…';
+ try{const result=await api('tmdb-import-many',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ids,rankingId,rankingTitle,rankingDescription})});$('discoverStatus').textContent='Imported '+result.imported+' real series. Catalogue now contains '+result.totalSeries+'.';toast('TMDB catalogue updated');await refresh();if(discoveryKind==='weekly'||discoveryKind==='top-rated'||discoveryKind==='genre')show('rankings');}
+ catch(e){$('discoverStatus').textContent=e.message;toast(e.message)}
+}
+async function rebuildGenreRankings(){
+ const all=files['series.json']||[],lists=files['rankings.json']||[];
+ const names=(files['genres.json']||[]).map(g=>g.id);
+ const next=[...lists];
+ let made=0;
+ for(const id of names){
+  const picks=all.filter(s=>s.published&&(s.genres||[]).includes(id)&&Number(s.voteCount||0)>=10).sort((a,b)=>(Number(b.rating||0)-Number(a.rating||0))||(Number(b.voteCount||0)-Number(a.voteCount||0))).slice(0,10);
+  if(!picks.length)continue;
+  const idx=next.findIndex(r=>r.id===id),rank={id,title:'Top 10 '+id.replace(/-/g,' ')+' TV Series',description:'Ranked from imported TMDB catalogue using TMDB ratings and vote counts. This is not a complete global chart.',series:picks.map(s=>s.slug),published:true,updatedAt:new Date().toISOString(),source:'TMDB imported catalogue'};
+  if(idx>=0)next[idx]={...next[idx],...rank};else next.push(rank);made++;
+ }
+ try{await saveFile('rankings.json',next);files['rankings.json']=next;$('rankingBuildStatus').textContent='Updated '+made+' genre ranking lists from '+all.length+' imported series. Lists may contain fewer than 10 titles when the catalogue has fewer than 10 qualifying matches.';renderRankingSelect();toast('Genre rankings rebuilt');}
+ catch(e){toast(e.message)}
+}
+
 function exportData(){location.href='/api/export'}
 $('f-poster').addEventListener('input',()=> $('posterPreview').src=posterUrl(value('poster')));
 refresh();
