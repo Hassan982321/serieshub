@@ -33,7 +33,7 @@ for (const item of series) {
       errors.push(`${item.slug}: ${field} must be a local path or HTTPS URL`);
     }
   }
-  if (item.published && item.overview && item.overview.length < 35) {
+  if (item.published && (!item.overview || item.overview.length < 35)) {
     errors.push(`${item.slug}: published synopsis is too short to be useful`);
   }
 }
