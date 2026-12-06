@@ -424,7 +424,7 @@
       "fantasy",
       "action"
     ],
-    "numberOfSeasons": 3,
+    "numberOfSeasons": 4,
     "countries": [
       "United States"
     ],
@@ -437,10 +437,36 @@
       "netflix"
     ],
     "availabilityRegion": "Pakistan",
-    "catalogueSource": "Official Netflix title page and Netflix Pakistan TV catalogue; verify season count separately before updating.",
+    "catalogueSource": "Netflix official title page confirms four released seasons and lists creator and cast; season five is not yet released as of the latest official listing.",
     "factCheckedAt": "2026-12-06",
     "trailerUrl": "https://www.youtube.com/watch?v=HK9dU6JIroU",
-    "trailerSource": "Netflix verified YouTube channel — Season 4 official trailer"
+    "trailerSource": "Netflix verified YouTube channel — Season 4 official trailer",
+    "creators": [
+      "Lauren Schmidt Hissrich"
+    ],
+    "cast": [
+      {
+        "name": "Liam Hemsworth",
+        "character": "Geralt of Rivia"
+      },
+      {
+        "name": "Anya Chalotra",
+        "character": "Yennefer of Vengerberg"
+      },
+      {
+        "name": "Freya Allan",
+        "character": "Princess Cirilla"
+      },
+      {
+        "name": "Joey Batey",
+        "character": "Jaskier"
+      },
+      {
+        "name": "Laurence Fishburne",
+        "character": "Regis"
+      }
+    ],
+    "watchUrl": "https://www.netflix.com/title/80189685"
   },
   {
     "id": "catalogue-vincenzo",
