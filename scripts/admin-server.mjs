@@ -206,7 +206,15 @@ const tmdbGenreMap = {
   'science fiction': 'science-fiction',
   fantasy: 'fantasy',
   horror: 'horror',
-  thriller: 'thriller'
+  thriller: 'thriller',
+  animation: 'animation',
+  documentary: 'documentary',
+  family: 'family',
+  kids: 'kids',
+  reality: 'reality',
+  western: 'western',
+  'war & politics': 'war-politics',
+  soap: 'soap'
 };
 
 async function importTmdbSeries(id, credentials) {
