@@ -217,6 +217,37 @@ const tmdbGenreMap = {
   soap: 'soap'
 };
 
+function platformSlug(name) {
+  const aliases = [
+    [/^netflix$/i, 'netflix'],
+    [/amazon|prime video/i, 'amazon-prime'],
+    [/disney\s*\+|disney plus/i, 'disney-plus'],
+    [/^hbo|max$/i, 'hbo-max'],
+    [/apple tv/i, 'apple-tv']
+  ];
+  const match = aliases.find(([pattern]) => pattern.test(name));
+  return match ? match[1] : name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+async function syncPlatformCatalog(series) {
+  const file = path.join(dataDir, 'platforms.json');
+  const platforms = JSON.parse(await fs.readFile(file, 'utf8'));
+  const known = new Set(platforms.map(item => item.id));
+  for (const item of series) {
+    for (const provider of item.watchProviders?.providers || []) {
+      const id = platformSlug(provider.name);
+      if (!id || known.has(id)) continue;
+      platforms.push({
+        id,
+        name: provider.name,
+        description: 'Verified streaming availability in Pakistan.'
+      });
+      known.add(id);
+    }
+  }
+  await save('platforms.json', platforms);
+}
+
 async function importTmdbSeries(id, credentials) {
   const base = `https://api.themoviedb.org/3/tv/${Number(id)}`;
   const query = credentials.key ? `?api_key=${encodeURIComponent(credentials.key)}` : '';
@@ -239,17 +270,7 @@ async function importTmdbSeries(id, credentials) {
       type
     })))
   } : { region, link: '', providers: [] };
-  const platformAliases = [
-    [/netflix/i, 'netflix'],
-    [/(amazon|prime video)/i, 'amazon-prime'],
-    [/disney\s*\+|disney plus/i, 'disney-plus'],
-    [/(hbo|max)/i, 'hbo-max'],
-    [/apple tv/i, 'apple-tv']
-  ];
-  const verifiedPlatforms = [...new Set(watchProviders.providers.map(provider => {
-    const match = platformAliases.find(([pattern]) => pattern.test(provider.name));
-    return match ? match[1] : 'other';
-  }))];
+  const verifiedPlatforms = [...new Set(watchProviders.providers.map(provider => platformSlug(provider.name)))];
   const slug = d.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const trailer = videos.results?.find(v => v.site === 'YouTube' && v.type === 'Trailer')
     || videos.results?.find(v => v.site === 'YouTube' && v.type === 'Teaser');
@@ -402,7 +423,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/tmdb-discover' && req.method === 'GET') {
       const credentials = getTmdbCredentials();
       const kind = url.searchParams.get('kind') || 'weekly';
-      const page = Math.max(1, Math.min(5, Number(url.searchParams.get('page') || 1)));
+      const page = Math.max(1, Math.min(500, Number(url.searchParams.get('page') || 1)));
       const genre = url.searchParams.get('genre');
       let endpoint;
       if (kind === 'weekly') endpoint = 'https://api.themoviedb.org/3/trending/tv/week';
@@ -443,6 +464,7 @@ const server = http.createServer(async (req, res) => {
         }
       }
       await save('series.json',existing);
+      await syncPlatformCatalog(existing);
       if (rankingId) {
         const rankingFile = path.join(dataDir,'rankings.json');
         const rankings = JSON.parse(await fs.readFile(rankingFile,'utf8'));
@@ -479,6 +501,7 @@ const server = http.createServer(async (req, res) => {
         }
       }
       await save('series.json', existing);
+      await syncPlatformCatalog(existing);
       return send(res, 200, {
         ok: true,
         refreshed: refreshed.length,
