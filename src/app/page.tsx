@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { publishedSeries, rankings, rankingItems, genres, platforms } from '@/lib/content/data';
 import { HomeHero } from '@/components/home-hero';
 import { SectionRow } from '@/components/section-row';
@@ -27,13 +28,13 @@ export default function Home() {
       <section className="content-section browse-section">
         <div className="section-heading"><h2>Explore all genres</h2><span className="browse-hint">Choose a genre to see matching series</span></div>
         <div className="genre-grid">{genres.map((genre) =>
-          <a className="genre-tile" href={`/genre/${genre.id}/`} key={genre.id}><h3>{genre.name}</h3><p>{genre.description}</p><span className="tile-arrow">Explore →</span></a>
+          <Link className="genre-tile" href={`/genre/${genre.id}/`} key={genre.id}><h3>{genre.name}</h3><p>{genre.description}</p><span className="tile-arrow">Explore →</span></Link>
         )}</div>
       </section>
       <section className="content-section browse-section">
         <div className="section-heading"><h2>Explore streaming platforms</h2><span className="browse-hint">Select a platform to browse its series</span></div>
         <div className="platform-grid">{platforms.map((platform) =>
-          <a className="genre-tile platform-tile" href={`/platform/${platform.id}/`} key={platform.id}><span className="platform-label">STREAMING PLATFORM</span><h3>{platform.name}</h3><p>{platform.description}</p><span className="tile-arrow">View series →</span></a>
+          <Link className="genre-tile platform-tile" href={`/platform/${platform.id}/`} key={platform.id}><span className="platform-label">STREAMING PLATFORM</span><h3>{platform.name}</h3><p>{platform.description}</p><span className="tile-arrow">View series →</span></Link>
         )}</div>
       </section>
       <p className="catalogue-note">SeriesHub editorial catalogue. Streaming availability may vary by country; confirm with the official platform.</p>
