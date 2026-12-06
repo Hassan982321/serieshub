@@ -9,12 +9,12 @@ export default function Home(){
  const week=rankings.find(x=>x.id==='this-week');
  const trending=publishedSeries.slice(0,6);
  return <>
-  <section className="hero" style={{backgroundImage:featured?.backdropPath ? `linear-gradient(90deg,#080808 0%,rgba(8,8,8,.92) 30%,rgba(8,8,8,.42) 70%,rgba(8,8,8,.35)),linear-gradient(0deg,#0b0b0b 0%,transparent 35%),url('https://image.tmdb.org/t/p/original${featured.backdropPath}')` : undefined}}>
+  <section className="hero" style={{backgroundImage:'radial-gradient(ellipse at 75% 35%,rgba(130,15,25,.28),transparent 42%),linear-gradient(115deg,#080808 5%,#171014 58%,#090909 100%)'}}>
    <div className="hero-content">
     <div className="eyebrow">Discover your next obsession</div>
     <h1>{featured?.title??'Stories worth staying in for.'}</h1>
     <p>{featured?.overview??'Discover standout series, explore streaming platforms and find your next favourite show.'}</p>
-    <div className="hero-meta">{featured?.rating!=null&&<span>★ {featured.rating.toFixed(1)} TMDB</span>}{featured?.releaseDate&&<span>{featured.releaseDate.slice(0,4)}</span>}<span>{featured?.genres.slice(0,2).join(' · ')}</span></div>
+    <div className="hero-meta">{featured?.rating!=null&&<span>★ {featured.rating.toFixed(1)} {featured.ratingSource||'Rating'}</span>}{featured?.releaseDate&&<span>{featured.releaseDate.slice(0,4)}</span>}<span>{featured?.genres.slice(0,2).join(' · ')}</span></div>
     {featured&&<Link href={`/series/${featured.slug}/`} className="primary-btn"><Info size={17}/> Explore series</Link>}
     {featured?.trailerUrl&&<Link href={`/series/${featured.slug}/#trailer`} className="secondary-btn"><Play size={16} fill="currentColor"/> Watch trailer</Link>}
    </div>
@@ -37,7 +37,7 @@ export default function Home(){
     <div className="section-heading"><h2>Explore streaming platforms</h2><span className="browse-hint">Select a platform to browse its series</span></div>
     <div className="platform-grid">{platforms.map(p=><Link className="genre-tile platform-tile" href={`/platform/${p.id}/`} key={p.id}><span className="platform-label">STREAMING PLATFORM</span><h3>{p.name}</h3><p>{p.description}</p><span className="tile-arrow">View series <ArrowRight size={14}/></span></Link>)}</div>
    </section>
-   <p className="tmdb-credit">This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability may vary by country.</p>
+   <p className="tmdb-credit">SeriesHub editorial catalogue. Streaming availability may vary by country; confirm with the official platform.</p>
   </main>
  </>;
 }
