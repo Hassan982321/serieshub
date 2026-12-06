@@ -95,3 +95,24 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .directory-filter-row a:hover,.directory-filter-row a[aria-current=page]{color:#fff;border-color:#e50914;background:#351519}
 .directory-results-heading{font-size:19px;margin:0 0 18px;font-weight:800}
 @media(max-width:680px){.home-hero{min-height:535px}.home-hero-content{padding:54px 18px 86px}.home-hero-content h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.5px}.home-hero-content>p{font-size:13px;max-width:95%}.home-hero-controls{right:17px;bottom:20px}.directory-heading{padding:19px 17px;margin-bottom:20px}.directory-filter-row{gap:6px}.directory-filter-row a{padding:7px 10px;font-size:11px}}
+
+
+/* TMDB-powered discovery UI */
+.tmdb-hero{background-color:#090a0e;background-position:center;background-size:cover}
+.tmdb-hero .home-hero-content{padding-top:110px;padding-bottom:110px}
+.tmdb-hero .home-hero-content>p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef3340;margin-right:8px;box-shadow:0 0 12px #ef3340}
+.tmdb-loading{min-height:240px;display:grid;place-items:center;color:#b7bac4;font-size:14px}
+.loading-pulse{width:24px;height:24px;border:3px solid #333;border-top-color:#e50914;border-radius:50%;animation:tmdb-spin .8s linear infinite}
+@keyframes tmdb-spin{to{transform:rotate(360deg)}}
+.tmdb-warning{padding:12px 15px;border:1px solid #6b4b27;background:#241b12;color:#f2c88b;border-radius:8px;font-size:13px}
+.tmdb-card .poster-wrap{background:#171a21}
+.tmdb-poster-fallback{width:100%;height:100%;min-height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#24151a,#171a21);color:#e95a64;font-weight:900;letter-spacing:2px;font-size:12px}
+.tmdb-card .poster-img{width:100%;height:100%;object-fit:cover}
+.tmdb-card .card-meta small{font-size:9px;color:#8f929d;margin-left:2px}
+.tmdb-detail-hero{background-size:cover;background-position:center 30%;background-color:#101116}
+.tmdb-detail-hero .detail-content{padding-top:130px}
+.tmdb-video{width:100%;max-width:920px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid #ffffff18}
+.tmdb-video iframe{width:100%;height:100%;border:0}
+.detail-trailer-btn{margin-top:15px}
+@media(max-width:680px){.tmdb-hero .home-hero-content{padding-top:70px;padding-bottom:85px}.tmdb-detail-hero .detail-content{padding-top:135px}}
