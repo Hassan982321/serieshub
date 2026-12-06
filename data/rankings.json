@@ -138,5 +138,87 @@
     ],
     "published": true,
     "source": "SeriesHub editorial selection"
+  },
+  {
+    "id": "comedy",
+    "title": "Top 10 Comedy Web Series",
+    "description": "Comedy and dark-comedy series selected from the currently researched SeriesHub catalogue.",
+    "series": [
+      "the-boys"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "drama",
+    "title": "Top 10 Drama Web Series",
+    "description": "Drama series selected by SeriesHub editors from the current published catalogue.",
+    "series": [
+      "dark",
+      "peaky-blinders",
+      "the-last-of-us",
+      "stranger-things",
+      "the-haunting-of-hill-house",
+      "squid-game",
+      "house-of-the-dragon",
+      "the-witcher",
+      "the-walking-dead",
+      "the-boys"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "fantasy",
+    "title": "Top 10 Fantasy Web Series",
+    "description": "Fantasy worlds and supernatural adventures selected from the currently published SeriesHub catalogue.",
+    "series": [
+      "stranger-things",
+      "house-of-the-dragon",
+      "the-witcher"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "mystery",
+    "title": "Top 10 Mystery Web Series",
+    "description": "Mystery and suspense selections from the currently published SeriesHub catalogue.",
+    "series": [
+      "dark",
+      "stranger-things",
+      "the-haunting-of-hill-house",
+      "squid-game"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "science-fiction",
+    "title": "Top 10 Science Fiction Web Series",
+    "description": "Science-fiction selections from the currently published SeriesHub catalogue.",
+    "series": [
+      "stranger-things",
+      "the-last-of-us"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "hbo-max",
+    "title": "HBO Max Series — Editorial Picks",
+    "description": "Series listed in the HBO Max Pakistan catalogue and included in the current SeriesHub published catalogue. This is an editorial shortlist, not an official platform ranking.",
+    "series": [
+      "the-last-of-us",
+      "house-of-the-dragon"
+    ],
+    "published": true,
+    "source": "SeriesHub editorial selection; HBO Max Pakistan catalogue checked",
+    "updatedAt": "2026-12-06"
   }
 ]
