@@ -15,5 +15,5 @@ export const publishedSeries = series.filter((item) => item.published);
 export const findSeries = (slug: string) => publishedSeries.find((item) => item.slug === slug);
 export const findRanking = (slug: string) => rankings.find((item) => item.id === slug && item.published);
 export const rankingItems = (ranking: Ranking) => ranking.series.map((slug) => findSeries(slug)).filter((item): item is Series => Boolean(item));
-export const imageUrl = (path?: string, _size: 'w342'|'w500'|'w780'|'original' = 'w500') => path && /^https:\/\//i.test(path) ? path : '/images/poster-fallback.svg';
+export const imageUrl = (path?: string, size: 'w342'|'w500'|'w780'|'original' = 'w500') => { void size; return path && /^https:\/\//i.test(path) ? path : '/images/poster-fallback.svg'; };
 export const yearOf = (date?: string) => date ? date.slice(0,4) : 'Year unknown';
