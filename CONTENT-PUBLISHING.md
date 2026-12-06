@@ -14,6 +14,10 @@
 
 Changing JSON alone does not update the deployed website. A new static build and deployment are required.
 
+## Existing catalogue intake
+
+The JSON catalogue currently includes 244 entries. Ten are published starter profiles; 234 are unpublished title-intake drafts drawn from official browse/catalogue pages. These drafts intentionally have no invented synopsis, rating, season count, poster, trailer or platform/watch association. Use the source URL and catalogue note stored on each record to research the individual title, then complete and review the remaining fields in SeriesHub Studio before publishing.
+
 ## Data integrity
 
 - Never invent ratings, release dates, cast, creators, episode counts, trailers, posters or platform availability.
