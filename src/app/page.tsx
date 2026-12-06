@@ -24,7 +24,7 @@ export default function Home(){
    <AdsterraBanner/>
    <SectionRow title="Trending This Week" items={trending} href="/top-10/this-week/"/>
    <AdsterraNative/>
-   {week&&<SectionRow title="Top 10 Series This Week" items={rankingItems(week).slice(0,10)} href="/top-10/this-week/" ranked/>}
+   {week&&<SectionRow title={week.title} items={rankingItems(week).slice(0,10)} href="/top-10/this-week/" ranked/>}
    {rankings.filter(r=>r.published&&r.id!=="this-week"&&r.id!=="this-month").map(r=><SectionRow key={r.id} title={r.title} items={rankingItems(r).slice(0,10)} href={`/top-10/${r.id}/`} ranked/>)}
    <Adsterra placement="ranking"/>
    {platforms.map(platform=><SectionRow key={platform.id} title={`${platform.name} Series`} items={publishedSeries.filter(item=>item.platform?.includes(platform.id))} href={`/platform/${platform.id}/`}/>)}
