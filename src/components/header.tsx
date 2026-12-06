@@ -1,6 +1,33 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
-import { publishedSeries } from '@/lib/content/data';
-export function Header(){const [open,setOpen]=useState(false);const [query,setQuery]=useState('');return <header className="site-header"><div className="nav-inner"><Link href="/" className="brand"><span className="brand-mark">S</span><span>SERIES<span className="brand-red">HUB</span></span></Link><nav className={open?'main-nav nav-open':'main-nav'}><Link href="/">Home</Link><Link href="/top-10/this-week/">Top 10</Link><Link href="/genre/horror/">Genres</Link><Link href="/platform/netflix/">Platforms</Link><Link href="/about/">About</Link></nav><form className="nav-search" action="/search/"><Search size={17}/><input name="q" list="series-suggestions" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search series..." aria-label="Search series"/><datalist id="series-suggestions">{publishedSeries.map(item=><option key={item.id} value={item.title}/>)}</datalist><button type="submit" aria-label="Submit search">Search</button></form><button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></div></header>}
+import { Menu, Search, X, ChevronDown } from 'lucide-react';
+import { publishedSeries, genres, platforms } from '@/lib/content/data';
+
+export function Header(){
+ const [open,setOpen]=useState(false);
+ const [query,setQuery]=useState('');
+ return <header className="site-header">
+  <div className="nav-inner">
+   <Link href="/" className="brand"><span className="brand-mark">S</span><span>SERIES<span className="brand-red">HUB</span></span></Link>
+   <nav className={open?'main-nav nav-open':'main-nav'}>
+    <Link href="/" onClick={()=>setOpen(false)}>Home</Link>
+    <Link href="/top-10/this-week/" onClick={()=>setOpen(false)}>Top 10</Link>
+    <details className="nav-dropdown"><summary>Genres <ChevronDown size={13}/></summary><div className="nav-menu">{genres.map(g=><Link key={g.id} href={'/genre/'+g.id+'/'} onClick={()=>setOpen(false)}>{g.name}</Link>)}</div></details>
+    <details className="nav-dropdown"><summary>Platforms <ChevronDown size={13}/></summary><div className="nav-menu">{platforms.map(p=><Link key={p.id} href={'/platform/'+p.id+'/'} onClick={()=>setOpen(false)}>{p.name}</Link>)}</div></details>
+    <Link href="/about/" onClick={()=>setOpen(false)}>About</Link>
+   </nav>
+   <form className="nav-search" action="/search/"><Search size={17}/><input name="q" list="series-suggestions" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search series..." aria-label="Search series"/><datalist id="series-suggestions">{publishedSeries.map(item=><option key={item.id} value={item.title}/>)}</datalist><button type="submit" aria-label="Submit search">Search</button></form>
+   <button className="mobile-menu" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
+  </div>
+  <style jsx>{`
+   .nav-dropdown{position:relative;color:#ddd;font-size:14px}
+   .nav-dropdown summary{list-style:none;display:flex;align-items:center;gap:5px;cursor:pointer}
+   .nav-dropdown summary::-webkit-details-marker{display:none}
+   .nav-menu{position:absolute;top:28px;left:-12px;z-index:50;min-width:190px;max-height:360px;overflow:auto;background:#171717;border:1px solid #333;border-radius:7px;padding:7px;display:grid;box-shadow:0 12px 30px #0009}
+   .nav-menu a{padding:9px 10px;border-radius:4px}
+   .nav-menu a:hover{background:#292929;color:#fff}
+   @media(max-width:680px){.nav-dropdown{padding:3px 0}.nav-menu{position:static;margin-top:8px;max-height:190px}}
+  `}</style>
+ </header>;
+}
