@@ -2,8 +2,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { Star, ExternalLink, Play } from "lucide-react";
+import { Star, Play } from "lucide-react";
 import { posterOf, scoreOf, titleOf, yearOfTmdb, tmdb, type TmdbTitle } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
 
