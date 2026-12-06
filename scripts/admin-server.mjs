@@ -116,8 +116,8 @@ function validate(name, value) {
         );
       }
 
-      if (r.series.length > 10) {
-        throw new Error(`Ranking ${r.id} has more than 10 positions`);
+      if (r.series.length > 50) {
+        throw new Error(`Ranking ${r.id} has more than 50 positions`);
       }
     }
   }
