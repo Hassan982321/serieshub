@@ -3369,5 +3369,1067 @@
     "sourceUrl": "https://www.netflix.com/pk/browse/genre/83",
     "catalogueSource": "Listed in the official Netflix genre catalogue page; exact title metadata, regional availability and rights still require individual review.",
     "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-succession",
+    "slug": "succession",
+    "title": "Succession",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-white-lotus",
+    "slug": "the-white-lotus",
+    "title": "The White Lotus",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-euphoria",
+    "slug": "euphoria",
+    "title": "Euphoria",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-sopranos",
+    "slug": "the-sopranos",
+    "title": "The Sopranos",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-wire",
+    "slug": "the-wire",
+    "title": "The Wire",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-warrior",
+    "slug": "warrior",
+    "title": "Warrior",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-true-blood",
+    "slug": "true-blood",
+    "title": "True Blood",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-perry-mason",
+    "slug": "perry-mason",
+    "title": "Perry Mason",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-chernobyl",
+    "slug": "chernobyl",
+    "title": "Chernobyl",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-game-of-thrones",
+    "slug": "game-of-thrones",
+    "title": "Game of Thrones",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-barry",
+    "slug": "barry",
+    "title": "Barry",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-penguin",
+    "slug": "the-penguin",
+    "title": "The Penguin",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-pitt",
+    "slug": "the-pitt",
+    "title": "The Pitt",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-curb-your-enthusiasm",
+    "slug": "curb-your-enthusiasm",
+    "title": "Curb Your Enthusiasm",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-veep",
+    "slug": "veep",
+    "title": "Veep",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-true-detective",
+    "slug": "true-detective",
+    "title": "True Detective",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-band-of-brothers",
+    "slug": "band-of-brothers",
+    "title": "Band of Brothers",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-mare-of-easttown",
+    "slug": "mare-of-easttown",
+    "title": "Mare of Easttown",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-boardwalk-empire",
+    "slug": "boardwalk-empire",
+    "title": "Boardwalk Empire",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-big-little-lies",
+    "slug": "big-little-lies",
+    "title": "Big Little Lies",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-silicon-valley",
+    "slug": "silicon-valley",
+    "title": "Silicon Valley",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-girls",
+    "slug": "girls",
+    "title": "Girls",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-watchmen",
+    "slug": "watchmen",
+    "title": "Watchmen",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-his-dark-materials",
+    "slug": "his-dark-materials",
+    "title": "His Dark Materials",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-leftovers",
+    "slug": "the-leftovers",
+    "title": "The Leftovers",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-dune-prophecy",
+    "slug": "dune-prophecy",
+    "title": "Dune: Prophecy",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-rick-and-morty",
+    "slug": "rick-and-morty",
+    "title": "Rick and Morty",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-abbott-elementary",
+    "slug": "abbott-elementary",
+    "title": "Abbott Elementary",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-south-park",
+    "slug": "south-park",
+    "title": "South Park",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-gilded-age",
+    "slug": "the-gilded-age",
+    "title": "The Gilded Age",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.hbomax.com/pk/en/sitemap",
+    "catalogueSource": "Listed on the official HBO Max TV catalogue/sitemap; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-reacher",
+    "slug": "reacher",
+    "title": "Reacher",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-fallout",
+    "slug": "fallout",
+    "title": "Fallout",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-invincible",
+    "slug": "invincible",
+    "title": "Invincible",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-lord-of-the-rings-the-rings-of-power",
+    "slug": "the-lord-of-the-rings-the-rings-of-power",
+    "title": "The Lord of the Rings: The Rings of Power",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-tom-clancy-s-jack-ryan",
+    "slug": "tom-clancy-s-jack-ryan",
+    "title": "Tom Clancy's Jack Ryan",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-terminal-list",
+    "slug": "the-terminal-list",
+    "title": "The Terminal List",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-cross",
+    "slug": "cross",
+    "title": "Cross",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-citadel",
+    "slug": "citadel",
+    "title": "Citadel",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-goliath",
+    "slug": "goliath",
+    "title": "Goliath",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-wheel-of-time",
+    "slug": "the-wheel-of-time",
+    "title": "The Wheel of Time",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-legend-of-vox-machina",
+    "slug": "the-legend-of-vox-machina",
+    "title": "The Legend of Vox Machina",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-clarkson-s-farm",
+    "slug": "clarkson-s-farm",
+    "title": "Clarkson's Farm",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-summer-i-turned-pretty",
+    "slug": "the-summer-i-turned-pretty",
+    "title": "The Summer I Turned Pretty",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-chosen",
+    "slug": "the-chosen",
+    "title": "The Chosen",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-maxton-hall-the-world-between-us",
+    "slug": "maxton-hall-the-world-between-us",
+    "title": "Maxton Hall - The World Between Us",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-hazbin-hotel",
+    "slug": "hazbin-hotel",
+    "title": "Hazbin Hotel",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-secret-level",
+    "slug": "secret-level",
+    "title": "Secret Level",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://www.primevideo.com/browse",
+    "catalogueSource": "Listed in the official Prime Video browse catalogue; verify current region-specific availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-severance",
+    "slug": "severance",
+    "title": "Severance",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-morning-show",
+    "slug": "the-morning-show",
+    "title": "The Morning Show",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-shrinking",
+    "slug": "shrinking",
+    "title": "Shrinking",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-hijack",
+    "slug": "hijack",
+    "title": "Hijack",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-monarch-legacy-of-monsters",
+    "slug": "monarch-legacy-of-monsters",
+    "title": "Monarch: Legacy of Monsters",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-silo",
+    "slug": "silo",
+    "title": "Silo",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-ted-lasso",
+    "slug": "ted-lasso",
+    "title": "Ted Lasso",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-slow-horses",
+    "slug": "slow-horses",
+    "title": "Slow Horses",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-foundation",
+    "slug": "foundation",
+    "title": "Foundation",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-for-all-mankind",
+    "slug": "for-all-mankind",
+    "title": "For All Mankind",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-your-friends-neighbours",
+    "slug": "your-friends-neighbours",
+    "title": "Your Friends & Neighbours",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
+  },
+  {
+    "id": "catalogue-the-studio",
+    "slug": "the-studio",
+    "title": "The Studio",
+    "overview": "",
+    "genres": [],
+    "countries": [
+      "United States"
+    ],
+    "languages": [
+      "English"
+    ],
+    "published": false,
+    "featured": false,
+    "sourceUrl": "https://tv.apple.com/pk",
+    "catalogueSource": "Listed on Apple's official Apple TV service page; verify current regional availability.",
+    "factCheckedAt": "2026-12-06"
   }
 ]
