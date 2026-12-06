@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "admin": "node scripts/admin-server.mjs",
-    "validate": "node scripts/validate-data.mjs",
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-admin.mjs",
     "prebuild": "npm run validate"
   },
   "dependencies": {
