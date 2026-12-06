@@ -406,10 +406,15 @@ const server = http.createServer(async (req, res) => {
       const existing = JSON.parse(await fs.readFile(path.join(dataDir,'series.json'),'utf8'));
       const byTmdbId = new Map(existing.map(s=>[Number(s.tmdbId),s]));
       const bySlug = new Map(existing.map(s=>[s.slug,s]));
+      const usedSlugs = new Set(existing.map(s=>s.slug));
       for (const item of imported) {
         const old = byTmdbId.get(item.tmdbId) || bySlug.get(item.slug);
         if (old) Object.assign(old,item,{platform:old.platform||[],published:true});
-        else existing.push(item);
+        else {
+          if (usedSlugs.has(item.slug)) item.slug = `${item.slug}-${item.tmdbId}`;
+          usedSlugs.add(item.slug);
+          existing.push(item);
+        }
       }
       await save('series.json',existing);
       if (rankingId) {
