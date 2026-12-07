@@ -17,6 +17,7 @@ export function Footer() {
           <Link href="/privacy/">Privacy</Link>
           <Link href="/terms/">Terms</Link>
           <Link href="/disclaimer/">Disclaimer</Link>
+          <a href="https://directyp.org/4/138492b84aae95f0c72c0b9de7e77f02" target="_blank" rel="sponsored nofollow noopener noreferrer">Sponsored Offers</a>
         </div>
       </div>
       <div className="footer-bottom">
