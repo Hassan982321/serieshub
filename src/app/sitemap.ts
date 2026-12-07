@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixed = fixedPaths.map((path) => ({
     url: path ? `${base}/${path}` : `${base}/`,
     changeFrequency: path === '' || path === 'browse/' ? 'daily' as const : 'weekly' as const,
-    priority: path === '' ? 1 : path === 'browse/' ? 0.9 : path.startsWith('top-10/') ? 0.8 : 0.3,
+    priority: path === '' ? 1 : path === 'browse/' ? 0.9 : path.startsWith('top-10/') || path.startsWith('top-') ? 0.8 : 0.3,
   }));
   const seriesUrls = publishedSeries.map((series) => ({
     url: `${base}/series/${series.slug}/`,

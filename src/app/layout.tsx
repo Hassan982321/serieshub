@@ -30,7 +30,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', name: 'SeriesHub', url: settings.siteUrl, logo: `${settings.siteUrl}${settings.logo}` },
-    { '@type': 'WebSite', name: 'SeriesHub', url: settings.siteUrl, description: settings.seoDescription, publisher: { '@type': 'Organization', name: 'SeriesHub', url: settings.siteUrl } },
+    { '@type': 'WebSite', name: 'SeriesHub', url: settings.siteUrl, description: settings.seoDescription, publisher: { '@type': 'Organization', name: 'SeriesHub', url: settings.siteUrl }, potentialAction: { '@type': 'SearchAction', target: `${settings.siteUrl}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
   ],
 };
 
