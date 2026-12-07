@@ -39,8 +39,8 @@
     }
   },
   "socialBar": {
-    "enabled": false,
-    "code": "",
+    "enabled": true,
+    "code": "<script data-cfasync=\"false\" src=\"https://bancadeltempoidea.org/14/9ea51afcd58f30dd8d4696f2c735e5d1\"></script>",
     "desktop": true,
     "mobile": true
   }
