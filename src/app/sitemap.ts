@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = settings.siteUrl.replace(/\/$/, '');
   const fixedPaths = ['', 'browse/', 'about/', 'contact/', 'privacy/', 'terms/', 'disclaimer/',
     'top-10/best-web-series/', 'top-10/horror-movies/', 'top-10/horror-series/', 'top-10/bold-web-series/'];
+  const countPaths = [5, 10, 15, 20, 25, 50].flatMap(count =>
+    ['best-web-series', 'horror-movies', 'horror-series', 'bold-web-series'].map(slug => `top/${count}/${slug}/`)
+  );
   const fixed = fixedPaths.map((path) => ({
     url: path ? `${base}/${path}` : `${base}/`,
     changeFrequency: path === '' || path === 'browse/' ? 'daily' as const : 'weekly' as const,
@@ -26,5 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const genreUrls = genres.map((genre) => ({ url: `${base}/genre/${genre.id}/`, changeFrequency: 'monthly' as const, priority: 0.6 }));
   const platformUrls = platforms.map((platform) => ({ url: `${base}/platform/${platform.id}/`, changeFrequency: 'monthly' as const, priority: 0.6 }));
-  return [...fixed, ...seriesUrls, ...rankingUrls, ...genreUrls, ...platformUrls];
+  const countUrls = countPaths.map(path => ({ url: `${base}/${path}`, changeFrequency: 'weekly' as const, priority: 0.75 }));
+  return [...fixed, ...countUrls, ...seriesUrls, ...rankingUrls, ...genreUrls, ...platformUrls];
 }

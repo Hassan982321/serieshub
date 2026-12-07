@@ -16,7 +16,7 @@ const tabs = [
   { slug: "popular-tv", label: "Popular TV" }
 ];
 
-export function Top10Client({ slug }: { slug: string }) {
+export function Top10Client({ slug, count = 10 }: { slug: string; count?: number }) {
   const current = tabs.find(tab => tab.slug === slug) || tabs[4];
   const [items, setItems] = useState<TmdbTitle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,8 +44,14 @@ export function Top10Client({ slug }: { slug: string }) {
         else if (slug === "top-rated-tv") endpoint = "tv/top_rated";
         else if (slug === "top-rated-movies") endpoint = "movie/top_rated";
         else if (slug === "popular-tv") endpoint = "tv/popular";
-        const response = await tmdb<TmdbResponse<TmdbTitle>>(endpoint, params);
-        if (live) setItems(response.results.filter(item => item.media_type !== "person").slice(0, 10));
+        const pageCount = Math.ceil(count / 20);
+        const responses = await Promise.all(
+          Array.from({ length: pageCount }, (_, index) =>
+            tmdb<TmdbResponse<TmdbTitle>>(endpoint, { ...params, page: index + 1 })
+          )
+        );
+        const results = responses.flatMap(response => response.results).filter(item => item.media_type !== "person");
+        if (live) setItems(results.slice(0, count));
       } catch (e) {
         if (live) setError(e instanceof Error ? e.message : "Unable to load live TMDB rankings.");
       } finally {
@@ -54,13 +60,13 @@ export function Top10Client({ slug }: { slug: string }) {
     }
     void load();
     return () => { live = false; };
-  }, [slug]);
+  }, [slug, count]);
 
   return <main className="page-shell">
-    <nav className="detail-breadcrumb"><Link href="/">Home</Link> / Top 10</nav>
+    <nav className="detail-breadcrumb"><Link href="/">Home</Link> / Top {count}</nav>
     <header className="directory-heading">
       <div className="section-kicker">SERIESHUB DISCOVERY CHARTS</div>
-      <h1 className="page-title">{current.label}</h1>
+      <h1 className="page-title">Top {count}: {current.label}</h1>
       <p className="page-description">
         {slug === "horror-movies" ? "Horror films selected from TMDB's horror catalogue and audience-vote data."
           : slug === "horror-series" ? "Horror-related television search results from TMDB. Check each title's genres and details."
@@ -70,7 +76,10 @@ export function Top10Client({ slug }: { slug: string }) {
       </p>
     </header>
     <nav className="directory-filter-row top10-tabs" aria-label="Choose a discovery chart">
-      {tabs.map(tab => <Link key={tab.slug} href={`/top-10/${tab.slug}/`} aria-current={current.slug === tab.slug ? "page" : undefined}>{tab.label}</Link>)}
+      {tabs.map(tab => <Link key={tab.slug} href={`/top/${count}/${tab.slug}/`} aria-current={current.slug === tab.slug ? "page" : undefined}>{tab.label}</Link>)}
+    </nav>
+    <nav className="directory-filter-row top10-tabs" aria-label="Choose ranking size">
+      {[5, 10, 15, 20, 25, 50].map(size => <Link key={size} href={`/top/${size}/${slug}/`} aria-current={count === size ? "page" : undefined}>Top {size}</Link>)}
     </nav>
     {error && <div className="tmdb-warning">{error}</div>}
     {loading ? <div className="tmdb-loading"><span className="loading-pulse"/> Loading titles from TMDB…</div> :
