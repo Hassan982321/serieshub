@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: settings.seoDescription,
   applicationName: 'SeriesHub',
   alternates: { canonical: '/' },
+  verification: {
+    google: '9NtOs0LX3QktZ7y1jV4QThjkEC2-cYqSph8uPMDszuw',
+  },
   openGraph: {
     type: 'website',
     url: settings.siteUrl,
