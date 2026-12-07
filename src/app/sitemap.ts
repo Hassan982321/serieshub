@@ -1,5 +1,29 @@
-export const dynamic = 'force-static';
-
 import type { MetadataRoute } from 'next';
 import { publishedSeries, rankings, genres, platforms, settings } from '@/lib/content/data';
-export default function sitemap(): MetadataRoute.Sitemap {const base=settings.siteUrl;const fixed=['','about/','contact/','privacy/','terms/','disclaimer/'].map(path=>({url:`${base}/${path}`,lastModified:new Date()}));return [...fixed,...publishedSeries.map(s=>({url:`${base}/series/${s.slug}/`,lastModified:new Date()})),...rankings.filter(r=>r.published).map(r=>({url:`${base}/top-10/${r.id}/`,lastModified:new Date()})),...genres.map(g=>({url:`${base}/genre/${g.id}/`,lastModified:new Date()})),...platforms.map(p=>({url:`${base}/platform/${p.id}/`,lastModified:new Date()}))];}
+
+export const dynamic = 'force-static';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = settings.siteUrl.replace(/\/$/, '');
+  const fixedPaths = ['', 'browse/', 'about/', 'contact/', 'privacy/', 'terms/', 'disclaimer/'];
+  const fixed = fixedPaths.map((path) => ({
+    url: path ? `${base}/${path}` : `${base}/`,
+    changeFrequency: path === '' || path === 'browse/' ? 'daily' as const : 'yearly' as const,
+    priority: path === '' ? 1 : path === 'browse/' ? 0.9 : 0.3,
+  }));
+  const seriesUrls = publishedSeries.map((series) => ({
+    url: `${base}/series/${series.slug}/`,
+    ...(series.addedAt ? { lastModified: new Date(series.addedAt) } : {}),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+  const rankingUrls = rankings.filter((ranking) => ranking.published).map((ranking) => ({
+    url: `${base}/top-10/${ranking.id}/`,
+    ...(ranking.updatedAt ? { lastModified: new Date(ranking.updatedAt) } : {}),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
+  const genreUrls = genres.map((genre) => ({ url: `${base}/genre/${genre.id}/`, changeFrequency: 'monthly' as const, priority: 0.6 }));
+  const platformUrls = platforms.map((platform) => ({ url: `${base}/platform/${platform.id}/`, changeFrequency: 'monthly' as const, priority: 0.6 }));
+  return [...fixed, ...seriesUrls, ...rankingUrls, ...genreUrls, ...platformUrls];
+}
