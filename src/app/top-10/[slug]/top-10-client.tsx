@@ -33,7 +33,7 @@ export function Top10Client({ slug }: { slug: string }) {
         if (slug === "best-web-series") endpoint = "tv/top_rated";
         else if (slug === "horror-movies") {
           endpoint = "discover/movie";
-          params = { ...params, with_genres: 27, sort_by: "vote_average.desc", "vote_count.gte": 200, include_adult: false };
+          params = { ...params, with_genres: 27, sort_by: "vote_average.desc", "vote_count.gte": 200, include_adult: "false" };
         } else if (slug === "horror-series") {
           endpoint = "search/tv";
           params = { ...params, query: "horror" };
