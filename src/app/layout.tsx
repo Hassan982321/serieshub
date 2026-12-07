@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/header';
@@ -11,27 +10,31 @@ export const metadata: Metadata = {
   title: { default: settings.seoTitle, template: '%s | SeriesHub' },
   description: settings.seoDescription,
   applicationName: 'SeriesHub',
-  icons: {
-    icon: '/favicon.png',
-    shortcut: '/favicon.png',
-    apple: '/favicon.png',
-  },
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
+    url: settings.siteUrl,
     siteName: 'SeriesHub',
     title: settings.seoTitle,
     description: settings.seoDescription,
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', title: settings.seoTitle, description: settings.seoDescription },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'SeriesHub', url: settings.siteUrl, logo: `${settings.siteUrl}${settings.logo}` },
+    { '@type': 'WebSite', name: 'SeriesHub', url: settings.siteUrl, description: settings.seoDescription, publisher: { '@type': 'Organization', name: 'SeriesHub', url: settings.siteUrl } },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <Header />
         <Adsterra placement="header" />
         {children}
