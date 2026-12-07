@@ -1,0 +1,3 @@
+import type { Metadata } from 'next';
+export const metadata: Metadata = { title: 'Terms and Conditions' };
+export default function Page(){return <main className="page-shell"><div className="section-kicker">SeriesHub</div><h1 className="page-title">Terms and Conditions</h1><div className="legal-copy"><p>SeriesHub content is provided for general informational and entertainment discovery purposes. Metadata, availability and schedules may change. You are responsible for checking details with the official streaming provider. SeriesHub does not guarantee the accuracy or availability of third-party services. Do not use this site to infringe copyright or other rights.</p></div></main>}

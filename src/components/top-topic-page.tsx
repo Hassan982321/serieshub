@@ -9,7 +9,7 @@ export function TopTopicPage({ slug, title, intro, guidance }: {
   return <>
     <Top10Client slug={slug} count={20} />
     <section className="page-shell" aria-labelledby="topic-guide-heading">
-      <h2 id="topic-guide-heading" className="subheading">About {title.toLowerCase(){'}' } on SeriesHub</h2>
+      <h2 id="topic-guide-heading" className="subheading">About {title.toLowerCase()} on SeriesHub</h2>
       <p className="page-description">{intro}</p>
       <p className="catalogue-note">{guidance}</p>
       <h2 className="subheading">How these titles are selected</h2>

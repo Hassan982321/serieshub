@@ -1,0 +1,87 @@
+[
+  {
+    "id": "action",
+    "name": "Action",
+    "description": "Fast-paced series full of adventure, danger and high-stakes stories."
+  },
+  {
+    "id": "comedy",
+    "name": "Comedy",
+    "description": "Series that bring humor, wit and memorable characters."
+  },
+  {
+    "id": "crime",
+    "name": "Crime",
+    "description": "Investigations, mysteries and stories from the criminal underworld."
+  },
+  {
+    "id": "drama",
+    "name": "Drama",
+    "description": "Character-driven stories and powerful emotional journeys."
+  },
+  {
+    "id": "fantasy",
+    "name": "Fantasy",
+    "description": "Magical worlds, extraordinary creatures and epic adventures."
+  },
+  {
+    "id": "horror",
+    "name": "Horror",
+    "description": "Dark stories, supernatural encounters and unsettling mysteries."
+  },
+  {
+    "id": "mystery",
+    "name": "Mystery",
+    "description": "Puzzles, secrets and stories that keep you guessing."
+  },
+  {
+    "id": "science-fiction",
+    "name": "Science Fiction",
+    "description": "Futuristic ideas, technology and worlds beyond our own."
+  },
+  {
+    "id": "thriller",
+    "name": "Thriller",
+    "description": "Tense, suspenseful stories that keep you on edge."
+  },
+  {
+    "id": "animation",
+    "name": "Animation",
+    "description": "Animated series from comedy and adventure to anime and fantasy."
+  },
+  {
+    "id": "documentary",
+    "name": "Documentary",
+    "description": "Real-world stories, investigations and factual series."
+  },
+  {
+    "id": "family",
+    "name": "Family",
+    "description": "Series suitable for shared family viewing."
+  },
+  {
+    "id": "kids",
+    "name": "Kids",
+    "description": "Series made for younger audiences."
+  },
+  {
+    "id": "reality",
+    "name": "Reality",
+    "description": "Unscripted competitions, lifestyle and reality television."
+  },
+  {
+    "id": "western",
+    "name": "Western",
+    "description": "Frontier stories, outlaws and the American West."
+  },
+  {
+    "id": "war-politics",
+    "name": "War & Politics",
+    "description": "Political dramas and stories shaped by conflict."
+  },
+  {
+    "id": "soap",
+    "name": "Soap",
+    "description": "Long-running serial dramas and relationship stories."
+  }
+]
