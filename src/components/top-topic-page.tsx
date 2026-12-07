@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Top10Client } from "@/app/top-10/[slug]/top-10-client";
 
 export function TopTopicPage({ slug, title, intro, guidance }: {

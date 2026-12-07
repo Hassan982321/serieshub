@@ -18,7 +18,7 @@ const tabs = [
 ];
 
 export function Top10Client({ slug, count = 10 }: { slug: string; count?: number }) {
-  const current = tabs.find(tab => tab.slug === slug) || tabs[4];
+  const current = tabs.find(tab => tab.slug === slug) || ({ slug, label: ({ "top-series": "Top Series", "top-web-series": "Top Web Series", "top-movies": "Top Movies", "action-series": "Action Series" } as Record<string, string>)[slug] || "Trending This Week" });
   const [items, setItems] = useState<TmdbTitle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

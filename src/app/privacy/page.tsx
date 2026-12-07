@@ -1,3 +1,0 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Privacy Policy' };
-export default function Page(){return <main className="page-shell"><div className="section-kicker">SeriesHub</div><h1 className="page-title">Privacy Policy</h1><div className="legal-copy"><p>SeriesHub is designed as a public, read-only discovery website. The starter project does not include visitor accounts or a hosted database. Search runs in your browser. Third-party advertising providers, including Adsterra when enabled, may use cookies or similar technologies subject to their own policies and applicable consent requirements. Configure a compliant consent mechanism and publish a jurisdiction-specific policy before enabling ads.</p></div></main>}

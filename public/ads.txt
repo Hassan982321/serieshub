@@ -1,2 +1,0 @@
-# Add only the exact ads.txt seller record supplied by your Adsterra publisher account.
-# Do not publish invented publisher IDs or seller records.

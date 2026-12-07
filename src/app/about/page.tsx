@@ -1,3 +1,0 @@
-import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'About SeriesHub' };
-export default function Page(){return <main className="page-shell"><div className="section-kicker">SeriesHub</div><h1 className="page-title">About SeriesHub</h1><div className="legal-copy"><p>SeriesHub is an independent entertainment discovery platform built to help audiences explore television and web series. We publish editorial rankings, series guides, genre collections and streaming destination information. SeriesHub does not host, stream, download or reproduce copyrighted episodes.</p></div></main>}

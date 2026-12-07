@@ -1,2 +1,0 @@
-# Local Cloudflare Pages Function secret. Copy to .dev.vars and add your token.
-TMDB_READ_ACCESS_TOKEN=
