@@ -5,6 +5,10 @@ import { tmdb, type TmdbTitle, type TmdbResponse } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
 
 const tabs = [
+  { slug: "best-web-series", label: "Best Web Series" },
+  { slug: "horror-movies", label: "Horror Movies" },
+  { slug: "horror-series", label: "Horror Series" },
+  { slug: "bold-web-series", label: "Mature Web Series" },
   { slug: "this-week", label: "Trending This Week" },
   { slug: "trending-movies", label: "Trending Movies" },
   { slug: "top-rated-tv", label: "Top Rated TV" },
@@ -13,7 +17,7 @@ const tabs = [
 ];
 
 export function Top10Client({ slug }: { slug: string }) {
-  const current = tabs.find(tab => tab.slug === slug) || tabs[0];
+  const current = tabs.find(tab => tab.slug === slug) || tabs[4];
   const [items, setItems] = useState<TmdbTitle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -24,12 +28,23 @@ export function Top10Client({ slug }: { slug: string }) {
       setLoading(true);
       setError("");
       try {
-        const endpoint = slug === "trending-movies" ? "trending/movie/week"
-          : slug === "top-rated-tv" ? "tv/top_rated"
-          : slug === "top-rated-movies" ? "movie/top_rated"
-          : slug === "popular-tv" ? "tv/popular"
-          : "trending/all/week";
-        const response = await tmdb<TmdbResponse<TmdbTitle>>(endpoint, { language: "en-US", page: 1 });
+        let endpoint = "trending/all/week";
+        let params: Record<string, string | number | undefined> = { language: "en-US", page: 1 };
+        if (slug === "best-web-series") endpoint = "tv/top_rated";
+        else if (slug === "horror-movies") {
+          endpoint = "discover/movie";
+          params = { ...params, with_genres: 27, sort_by: "vote_average.desc", "vote_count.gte": 200, include_adult: false };
+        } else if (slug === "horror-series") {
+          endpoint = "search/tv";
+          params = { ...params, query: "horror" };
+        } else if (slug === "bold-web-series") {
+          endpoint = "discover/tv";
+          params = { ...params, certification_country: "US", certification: "TV-MA", sort_by: "vote_average.desc", "vote_count.gte": 200 };
+        } else if (slug === "trending-movies") endpoint = "trending/movie/week";
+        else if (slug === "top-rated-tv") endpoint = "tv/top_rated";
+        else if (slug === "top-rated-movies") endpoint = "movie/top_rated";
+        else if (slug === "popular-tv") endpoint = "tv/popular";
+        const response = await tmdb<TmdbResponse<TmdbTitle>>(endpoint, params);
         if (live) setItems(response.results.filter(item => item.media_type !== "person").slice(0, 10));
       } catch (e) {
         if (live) setError(e instanceof Error ? e.message : "Unable to load live TMDB rankings.");
@@ -44,20 +59,26 @@ export function Top10Client({ slug }: { slug: string }) {
   return <main className="page-shell">
     <nav className="detail-breadcrumb"><Link href="/">Home</Link> / Top 10</nav>
     <header className="directory-heading">
-      <div className="section-kicker">LIVE TMDB CHARTS</div>
+      <div className="section-kicker">SERIESHUB DISCOVERY CHARTS</div>
       <h1 className="page-title">{current.label}</h1>
-      <p className="page-description">Live rankings from TMDB. These positions are based on TMDB trending, popularity or user-rating data—not manually entered SeriesHub lists.</p>
+      <p className="page-description">
+        {slug === "horror-movies" ? "Horror films selected from TMDB's horror catalogue and audience-vote data."
+          : slug === "horror-series" ? "Horror-related television search results from TMDB. Check each title's genres and details."
+          : slug === "bold-web-series" ? "Mature-rated television for adult audiences. Check local age ratings and content guidance."
+          : slug === "best-web-series" ? "Highly rated television series, ordered using TMDB audience-rating data."
+          : "Explore live entertainment rankings and discover what to watch next."}
+      </p>
     </header>
-    <nav className="directory-filter-row top10-tabs" aria-label="Choose a live chart">
+    <nav className="directory-filter-row top10-tabs" aria-label="Choose a discovery chart">
       {tabs.map(tab => <Link key={tab.slug} href={`/top-10/${tab.slug}/`} aria-current={current.slug === tab.slug ? "page" : undefined}>{tab.label}</Link>)}
     </nav>
     {error && <div className="tmdb-warning">{error}</div>}
-    {loading ? <div className="tmdb-loading"><span className="loading-pulse"/> Loading live TMDB chart…</div> :
+    {loading ? <div className="tmdb-loading"><span className="loading-pulse"/> Loading titles from TMDB…</div> :
       <><div className="ranking-list">{items.map((item, index) => <div className="ranking-item" key={item.id}>
         <div className="ranking-position">{String(index + 1).padStart(2, "0")}</div>
         <div className="ranking-poster"><TmdbTitleCard item={item}/></div>
         <div className="ranking-live-meta"><strong>{item.name || item.title || "Untitled"}</strong><p>{item.media_type === "movie" ? "Movie" : item.media_type === "tv" ? "TV series" : item.name ? "TV series" : "Movie"} · TMDB score {item.vote_average ? item.vote_average.toFixed(1) : "NR"}</p></div>
       </div>)}</div>{!items.length && !error && <div className="empty-state">No titles returned by TMDB for this chart.</div>}</>}
-    <p className="catalogue-note">Rankings refresh from TMDB when this page loads. TMDB scores are not IMDb scores.</p>
+    <p className="catalogue-note">Rankings and audience scores are supplied by TMDB and may change. TMDB scores are not IMDb scores.</p>
   </main>;
 }

@@ -5,11 +5,12 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = settings.siteUrl.replace(/\/$/, '');
-  const fixedPaths = ['', 'browse/', 'about/', 'contact/', 'privacy/', 'terms/', 'disclaimer/'];
+  const fixedPaths = ['', 'browse/', 'about/', 'contact/', 'privacy/', 'terms/', 'disclaimer/',
+    'top-10/best-web-series/', 'top-10/horror-movies/', 'top-10/horror-series/', 'top-10/bold-web-series/'];
   const fixed = fixedPaths.map((path) => ({
     url: path ? `${base}/${path}` : `${base}/`,
-    changeFrequency: path === '' || path === 'browse/' ? 'daily' as const : 'yearly' as const,
-    priority: path === '' ? 1 : path === 'browse/' ? 0.9 : 0.3,
+    changeFrequency: path === '' || path === 'browse/' ? 'daily' as const : 'weekly' as const,
+    priority: path === '' ? 1 : path === 'browse/' ? 0.9 : path.startsWith('top-10/') ? 0.8 : 0.3,
   }));
   const seriesUrls = publishedSeries.map((series) => ({
     url: `${base}/series/${series.slug}/`,
