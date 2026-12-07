@@ -1,0 +1,21 @@
+import type { ReactNode } from "react";
+import { Top10Client } from "@/app/top-10/[slug]/top-10-client";
+
+export function TopTopicPage({ slug, title, intro, guidance }: {
+  slug: string;
+  title: string;
+  intro: string;
+  guidance: string;
+}) {
+  return <>
+    <Top10Client slug={slug} count={20} />
+    <section className="page-shell" aria-labelledby="topic-guide-heading">
+      <h2 id="topic-guide-heading" className="subheading">About {title.toLowerCase(){'}' } on SeriesHub</h2>
+      <p className="page-description">{intro}</p>
+      <p className="catalogue-note">{guidance}</p>
+      <h2 className="subheading">How these titles are selected</h2>
+      <p className="page-description">Explore the story, genres, release year and audience score before choosing what to watch. Rankings and scores are based on TMDB catalogue information and may change as new audience votes are submitted. Check official streaming providers for availability in your country.</p>
+      <p className="catalogue-note">SeriesHub is an independent entertainment discovery guide. It does not host or stream movies or television episodes. Metadata and images are provided by TMDB; SeriesHub is not endorsed or certified by TMDB.</p>
+    </section>
+  </>;
+}

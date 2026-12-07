@@ -6,6 +6,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = settings.siteUrl.replace(/\/$/, '');
   const fixedPaths = ['', 'browse/', 'about/', 'contact/', 'privacy/', 'terms/', 'disclaimer/',
+    'top-series/', 'top-web-series/', 'top-movies/', 'top-action-series/',
     'top-10/best-web-series/', 'top-10/horror-movies/', 'top-10/horror-series/', 'top-10/bold-web-series/'];
   const countPaths = [5, 10, 15, 20, 25, 50].flatMap(count =>
     ['best-web-series', 'horror-movies', 'horror-series', 'bold-web-series'].map(slug => `top/${count}/${slug}/`)

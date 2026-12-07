@@ -6,6 +6,7 @@ import { TmdbTitleCard } from "@/components/tmdb-title-card";
 
 const tabs = [
   { slug: "best-web-series", label: "Best Web Series" },
+  { slug: "action-series", label: "Action Series" },
   { slug: "horror-movies", label: "Horror Movies" },
   { slug: "horror-series", label: "Horror Series" },
   { slug: "bold-web-series", label: "Mature Web Series" },
@@ -31,6 +32,10 @@ export function Top10Client({ slug, count = 10 }: { slug: string; count?: number
         let endpoint = "trending/all/week";
         let params: Record<string, string | number | undefined> = { language: "en-US", page: 1 };
         if (slug === "best-web-series") endpoint = "tv/top_rated";
+        else if (slug === "action-series") { endpoint = "discover/tv"; params = { ...params, with_genres: 10759, sort_by: "vote_average.desc", "vote_count.gte": 100 }; }
+        else if (slug === "top-series") endpoint = "tv/top_rated";
+        else if (slug === "top-web-series") endpoint = "tv/top_rated";
+        else if (slug === "top-movies") endpoint = "movie/top_rated";
         else if (slug === "horror-movies") {
           endpoint = "discover/movie";
           params = { ...params, with_genres: 27, sort_by: "vote_average.desc", "vote_count.gte": 200, include_adult: "false" };
@@ -71,7 +76,9 @@ export function Top10Client({ slug, count = 10 }: { slug: string; count?: number
         {slug === "horror-movies" ? "Horror films selected from TMDB's horror catalogue and audience-vote data."
           : slug === "horror-series" ? "Horror-related television search results from TMDB. Check each title's genres and details."
           : slug === "bold-web-series" ? "Mature-rated television for adult audiences. Check local age ratings and content guidance."
-          : slug === "best-web-series" ? "Highly rated television series, ordered using TMDB audience-rating data."
+          : slug === "best-web-series" || slug === "top-series" || slug === "top-web-series" ? "Highly rated television series, ordered using TMDB audience-rating data."
+          : slug === "action-series" ? "Action and adventure television series discovered using TMDB genre and audience-vote data."
+          : slug === "top-movies" ? "Highly rated movies, ordered using TMDB audience-rating data."
           : "Explore live entertainment rankings and discover what to watch next."}
       </p>
     </header>
