@@ -38,7 +38,7 @@ export default async function TopCountPage({ params }: { params: Promise<{ count
     <section className="page-shell" aria-labelledby="ranking-guide-heading">
       <h2 id="ranking-guide-heading" className="subheading">About this Top {count} {topic.label.toLowerCase()} list</h2>
       <p className="page-description">{topic.intro}</p>
-      <p className="catalogue-note">This discovery chart uses TMDB catalogue information and audience ratings, which can change over time. It is not an official award or an objective verdict. Check each title's details and local age guidance before watching.</p>
+      <p className="catalogue-note">This discovery chart uses TMDB catalogue information and audience ratings, which can change over time. It is not an official award or an objective verdict. Check each title&apos;s details and local age guidance before watching.</p>
       <h2 className="subheading">How rankings are selected</h2>
       <p className="page-description">SeriesHub uses available TMDB genre, popularity, certification and audience-vote data according to the selected category. The list is a discovery aid; it does not guarantee streaming availability in your country.</p>
       <p className="catalogue-note">SeriesHub is an independent entertainment discovery guide. It does not host or stream movies or television episodes. Movie and television metadata and images are provided by TMDB; SeriesHub is not endorsed or certified by TMDB. TMDB scores are not IMDb scores.</p>
