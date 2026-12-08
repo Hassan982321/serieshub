@@ -174,3 +174,17 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .detail-side-ad .ad-slot{width:160px;min-height:600px;max-width:160px}
 .detail-side-ad iframe{max-width:100%}
 @media(max-width:1024px){.detail-page-layout{display:block;padding:0 16px 30px}.detail-side-ad{display:none}.detail-page-layout .detail-body{padding-bottom:30px}}
+
+
+/* Reserve a full-width horizontal banner as the final ad immediately above the footer. */
+.site-bottom-banner{width:100%;max-width:100%;margin:28px auto 18px;padding:0 16px}
+.site-bottom-banner .ad-slot{width:468px;max-width:100%;min-height:60px;margin:0 auto}
+.site-bottom-banner iframe{max-width:100%}
+/* Keep the 160x600 skyscraper beside the homepage catalogue on wide screens. */
+.home-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:28px;align-items:start}
+.home-content-main{min-width:0}
+.home-side-ad{display:block;width:160px;min-height:600px;position:sticky;top:100px;overflow:hidden;margin-top:24px}
+.home-side-ad .ad-label{display:block;color:#777;text-align:center;text-transform:uppercase;letter-spacing:1.5px;font-size:9px;margin-bottom:8px}
+.home-side-ad .ad-slot{display:block;width:160px;min-height:600px;max-width:160px;margin:0 auto}
+.home-side-ad iframe{max-width:100%}
+@media(max-width:1024px){.home-content-layout{display:block}.home-side-ad{display:none}}

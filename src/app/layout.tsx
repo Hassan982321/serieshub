@@ -48,9 +48,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <SmartlinkBlankArea />
         {children}
-        <Adsterra placement="footer" />
         <AdsterraSocialBar />
         <AdsterraNative />
+        <div className="ad-horizontal-wrap site-bottom-banner"><span className="ad-label">Advertisement</span><Adsterra placement="footer" /></div>
         <Footer />
       </body>
     </html>
