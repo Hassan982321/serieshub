@@ -43,14 +43,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: label,
     description: page?.description || "Explore entertainment rankings, audience ratings and recommendations with SeriesHub.",
     alternates: { canonical: `/top-10/${slug}/` },
-    openGraph: { title: `${label} | SeriesHub`, description: page?.description || "Explore entertainment rankings with SeriesHub.", url: `/top-10/${slug}/`, type: "article" }
+    openGraph: { title: `${label} | SeriesHub`, description: page?.description || "Explore entertainment rankings with SeriesHub.", url: `/top-10/${slug}/`, type: "article" },
+    twitter: { card: 'summary_large_image', title: `${label} | SeriesHub`, description: page?.description || 'Explore entertainment rankings with SeriesHub.' }
   };
 }
 
 export default async function RankingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = landingPages[slug];
+  const structuredData = { '@context': 'https://schema.org', '@graph': [ { '@type': 'CollectionPage', name: page?.title || label, description: page?.description || 'Explore entertainment rankings, audience ratings and recommendations with SeriesHub.', url: `https://serieshub.awan530fa.workers.dev/top-10/${slug}/`, isPartOf: { '@type': 'WebSite', name: 'SeriesHub', url: 'https://serieshub.awan530fa.workers.dev/' } }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://serieshub.awan530fa.workers.dev/' }, { '@type': 'ListItem', position: 2, name: 'Top 10', item: 'https://serieshub.awan530fa.workers.dev/top-10/' }, { '@type': 'ListItem', position: 3, name: page?.title || label, item: `https://serieshub.awan530fa.workers.dev/top-10/${slug}/` } ] } ] };
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
     <Top10Client slug={slug}/>
     {page && <section className="page-shell" aria-labelledby="ranking-guide-heading">
       <h2 id="ranking-guide-heading" className="subheading">About this {page.title.toLowerCase()} guide</h2>

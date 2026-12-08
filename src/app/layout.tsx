@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: { default: settings.seoTitle, template: '%s | SeriesHub' },
   description: settings.seoDescription,
   applicationName: 'SeriesHub',
+  authors: [{ name: 'SeriesHub Editorial Team', url: settings.siteUrl }],
+  creator: 'SeriesHub',
+  publisher: 'SeriesHub',
+  category: 'Entertainment',
+  keywords: ['web series', 'TV series', 'movies', 'best web series', 'top TV shows', 'movie recommendations', 'series ratings', 'cast and crew', 'where to watch', 'entertainment guide'],
   alternates: { canonical: '/' },
   verification: {
     google: '9NtOs0LX3QktZ7y1jV4QThjkEC2-cYqSph8uPMDszuw',
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
     description: settings.seoDescription,
   },
   twitter: { card: 'summary_large_image', title: settings.seoTitle, description: settings.seoDescription },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
 };
 
 const structuredData = {
