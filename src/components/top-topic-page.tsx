@@ -7,10 +7,7 @@ export function TopTopicPage({ slug, title, intro, guidance }: {
   intro: string;
   guidance: string;
 }) {
-  const siteUrl = 'https://serieshub.awan530fa.workers.dev';
-  const structuredData = { '@context': 'https://schema.org', '@graph': [ { '@type': 'CollectionPage', name: title, description: intro, url: `${siteUrl}/${slug}/`, isPartOf: { '@type': 'WebSite', name: 'SeriesHub', url: `${siteUrl}/` } }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` }, { '@type': 'ListItem', position: 2, name: title, item: `${siteUrl}/${slug}/` } ] } ] };
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
     <Top10Client slug={slug} count={20} />
     <section className="page-shell" aria-labelledby="topic-guide-heading">
       <h2 id="topic-guide-heading" className="subheading">About {title.toLowerCase()} on SeriesHub</h2>
