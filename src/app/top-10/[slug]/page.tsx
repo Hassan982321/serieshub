@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function RankingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = landingPages[slug];
+  const label = page?.title || slug.replace(/-/g, ' ');
   const structuredData = { '@context': 'https://schema.org', '@graph': [ { '@type': 'CollectionPage', name: page?.title || label, description: page?.description || 'Explore entertainment rankings, audience ratings and recommendations with SeriesHub.', url: `https://serieshub.awan530fa.workers.dev/top-10/${slug}/`, isPartOf: { '@type': 'WebSite', name: 'SeriesHub', url: 'https://serieshub.awan530fa.workers.dev/' } }, { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://serieshub.awan530fa.workers.dev/' }, { '@type': 'ListItem', position: 2, name: 'Top 10', item: 'https://serieshub.awan530fa.workers.dev/top-10/' }, { '@type': 'ListItem', position: 3, name: page?.title || label, item: `https://serieshub.awan530fa.workers.dev/top-10/${slug}/` } ] } ] };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
