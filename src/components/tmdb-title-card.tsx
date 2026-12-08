@@ -9,7 +9,7 @@ export function TmdbTitleCard({ item, rank }: { item: TmdbTitle; rank?: number }
   return <article className="series-card tmdb-card">
     <Link href={detailsHref} className="poster-wrap" aria-label={`View ${titleOf(item)}`}>
       {rank !== undefined && <span className="rank-number">{String(rank).padStart(2, "0")}</span>}
-      {item.poster_path ? <img className="poster-img" src={posterOf(item.poster_path)} alt={`${titleOf(item)} poster`} loading="lazy"/> : <span className="tmdb-poster-fallback">SERIESHUB</span>}
+      {item.poster_path ? <img className="poster-img" src={posterOf(item.poster_path, "w342")} alt={`${titleOf(item)} poster`} width={342} height={513} loading="lazy" decoding="async"/> : <span className="tmdb-poster-fallback">SERIESHUB</span>}
       <span className="poster-overlay"><span>View details</span></span>
     </Link>
     <div className="card-info">

@@ -1,0 +1,31 @@
+# SeriesHub
+
+> SeriesHub is an independent entertainment discovery guide for trending TV shows, movies, curated rankings, genres, cast information, trailers and official streaming availability.
+
+## About
+- Website: https://serieshub.awan530fa.workers.dev/
+- Content language: English
+- Movie and television catalogue metadata and artwork are provided by TMDB.
+- SeriesHub does not host or stream movies or television episodes and is not endorsed or certified by TMDB.
+- Audience scores shown on the site are TMDB scores, not IMDb ratings.
+
+## Main pages
+- [Home](https://serieshub.awan530fa.workers.dev/): Trending TV shows and movies.
+- [Browse](https://serieshub.awan530fa.workers.dev/browse/): Explore the catalogue.
+- [Top TV Series](https://serieshub.awan530fa.workers.dev/top-series/)
+- [Top Web Series](https://serieshub.awan530fa.workers.dev/top-web-series/)
+- [Top Movies](https://serieshub.awan530fa.workers.dev/top-movies/)
+- [Top Action Series](https://serieshub.awan530fa.workers.dev/top-action-series/)
+- [About](https://serieshub.awan530fa.workers.dev/about/)
+- [Contact](https://serieshub.awan530fa.workers.dev/contact/)
+- [Privacy](https://serieshub.awan530fa.workers.dev/privacy/)
+
+## Crawlable content
+- [XML sitemap](https://serieshub.awan530fa.workers.dev/sitemap.xml)
+- [Robots policy](https://serieshub.awan530fa.workers.dev/robots.txt)
+
+## Data and attribution
+TMDB provides catalogue metadata, artwork and audience scores. Streaming availability may vary by country and subscription; users should confirm availability with the linked provider. Rankings and scores may change as TMDB data is updated.
+
+## Indexing note
+The current query-based `/details/?type=movie&id=...` route is a client-rendered detail view and is not a stable, individually indexed title URL. Curated `/series/{slug}/` pages are statically generated and include per-title metadata.

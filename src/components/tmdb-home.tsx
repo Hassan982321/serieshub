@@ -51,7 +51,7 @@ export function TmdbHome() {
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
-  if (busy) return <main className="page-shell"><div className="tmdb-loading"><span className="loading-pulse"/> Loading trending entertainment from TMDB…</div></main>;
+  if (busy) return <><div className="ad-horizontal-wrap home-top-ad"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div><section className="home-hero tmdb-hero home-hero-placeholder" aria-label="Loading featured TV shows and movies"><div className="home-hero-content"><div className="eyebrow">SERIESHUB DISCOVERY</div><h1>Discover Trending TV Shows &amp; Movies</h1><p>Loading trending entertainment from TMDB…</p></div></section></>;
   if (error && !slides.length && !rows.length) return <main className="page-shell"><div className="empty-state"><h2>Could not load SeriesHub</h2><p>{error}</p><p>Check that TMDB_READ_ACCESS_TOKEN is configured in your local .dev.vars file.</p></div></main>;
 
   const hero = slides[activeSlide] || null;
@@ -63,7 +63,7 @@ export function TmdbHome() {
     {hero && <section className="home-hero tmdb-hero" style={{ backgroundImage: hero.backdrop_path ? `linear-gradient(90deg,#08090d 0%,rgba(8,9,13,.82) 38%,rgba(8,9,13,.15) 100%),linear-gradient(0deg,#08090d,transparent 48%),url("${posterOf(hero.backdrop_path,"w1280")}")` : undefined }}>
       <div className="home-hero-content" key={hero.id}>
         <div className="eyebrow"><span className="live-dot"/> Trending on TMDB this week</div>
-        <h1>{titleOf(hero)}</h1>
+        <h1>Discover Trending TV Shows &amp; Movies</h1><h2 className="tmdb-featured-title">{titleOf(hero)}</h2>
         <p>{hero.overview || "Discover trending entertainment on SeriesHub."}</p>
         <div className="hero-meta"><span className="rating"><Star size={14} fill="currentColor"/> {scoreOf(hero)} <small>TMDB</small></span><span>{yearOfTmdb(hero)}</span><span>{kind === "tv" ? "TV Series" : "Movie"}</span></div>
         <div className="home-hero-actions"><Link className="primary-btn" href={`/details/?type=${kind}&id=${hero.id}`}><Info size={17}/> Explore title</Link><Link className="secondary-btn" href="/search/"><Play size={16}/> Discover more</Link></div>

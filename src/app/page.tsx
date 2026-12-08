@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { TmdbHome } from '@/components/tmdb-home';
 
 export const metadata: Metadata = {
-  title: 'Trending TV Shows & Movies',
+  title: { absolute: 'SeriesHub – Discover Trending TV Shows & Movies' },
   description: 'Discover trending TV shows and movies, explore popular series, compare TMDB ratings and find official streaming destinations with SeriesHub.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Trending TV Shows & Movies | SeriesHub',
+    title: 'SeriesHub – Discover Trending TV Shows & Movies',
     description: 'Discover trending TV shows and movies, explore popular series and find official streaming destinations.',
     url: '/',
     type: 'website',

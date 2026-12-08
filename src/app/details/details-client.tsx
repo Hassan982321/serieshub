@@ -79,7 +79,7 @@ function DetailsContent() {
   return <>
     <section className="detail-hero tmdb-detail-hero" style={{ backgroundImage: item.backdrop_path ? `url("${posterOf(item.backdrop_path, "w1280")}")` : undefined }}>
       <div className="detail-shade"/><div className="detail-content">
-        {item.poster_path ? <img className="detail-poster" src={posterOf(item.poster_path)} alt={title + " poster"}/> : <div className="detail-poster tmdb-poster-fallback"/>}
+        {item.poster_path ? <img className="detail-poster" src={posterOf(item.poster_path, "w342")} alt={title + " poster"} width={342} height={513} decoding="async"/> : <div className="detail-poster tmdb-poster-fallback"/>}
         <div className="detail-copy">
           <nav className="detail-breadcrumb"><Link href="/">Home</Link> / {type === "tv" ? "TV Series" : "Movies"}</nav>
           <div className="eyebrow">SeriesHub title guide</div><h1>{title}</h1>
@@ -101,7 +101,7 @@ function DetailsContent() {
         <p className="watch-credit">{providerNote}</p>
         {providers.length > 0 && <div className="watch-provider-list">
           {providers.map(provider => <a className="watch-provider provider-link" key={provider.provider_id} href={watchUrl} target="_blank" rel="noreferrer" title={`See ${provider.provider_name} availability`}>
-            {provider.logo_path && <img src={posterOf(provider.logo_path, "w92")} alt="" loading="lazy"/>}
+            {provider.logo_path && <img src={posterOf(provider.logo_path, "w92")} alt="" width={38} height={38} loading="lazy" decoding="async"/>}
             <span>{provider.provider_name}</span><small>View availability <ExternalLink size={11}/></small>
           </a>)}
         </div>}
@@ -129,7 +129,7 @@ function DetailsContent() {
           <div className="cast-grid">
             {cast.map((person) => {
               const image = person.profile_path
-                ? <img src={posterOf(person.profile_path, "w185")} alt={person.name} />
+                ? <img src={posterOf(person.profile_path, "w185")} alt={person.name} width={185} height={247} loading="lazy" decoding="async"/>
                 : <div style={{ aspectRatio: "3/4", background: "#292929" }} />;
               return (
                 <div className="cast-card" key={person.id}>
