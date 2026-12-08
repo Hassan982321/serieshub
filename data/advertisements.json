@@ -26,14 +26,14 @@
       "mobile": false
     },
     "header": {
-      "enabled": true,
+      "enabled": false,
       "code": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bancadeltempoidea.org/21/c4bffee7e9bad8fed2847a2986ae360a\"></script>\n<div id=\"container-c4bffee7e9bad8fed2847a2986ae360a\"></div>",
       "desktop": true,
       "mobile": true
     },
     "footer": {
-      "enabled": false,
-      "code": "",
+      "enabled": true,
+      "code": "<script>atOptions = { 'key' : 'a7223041a9a4073ed207781b4a7bbb2f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };</script>\n<script data-cfasync=\"false\" src=\"https://bancadeltempoidea.org/22/a7223041a9a4073ed207781b4a7bbb2f\"></script>",
       "desktop": true,
       "mobile": true
     },

@@ -47,7 +47,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <Header />
         <SmartlinkBlankArea />
-        <Adsterra placement="header" />
         {children}
         <Adsterra placement="footer" />
         <AdsterraSocialBar />
