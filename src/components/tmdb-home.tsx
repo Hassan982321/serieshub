@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Play, Info, Star, ChevronRight, ChevronLeft } from "lucide-react";
 import { mediaTypeOf, posterOf, scoreOf, titleOf, yearOfTmdb, tmdb, type TmdbTitle, type TmdbResponse } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
-import { Adsterra, AdsterraSidebar } from "@/components/adsterra";
+import { Adsterra } from "@/components/adsterra";
 
 type Row = { title: string; items: TmdbTitle[]; href?: string };
 export function TmdbHome() {
@@ -81,7 +81,6 @@ export function TmdbHome() {
         {rows.map(row => <div key={row.title}>{row.title === "On Air Now" && <div className="ad-horizontal-wrap"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>}<section className="content-section"><div className="section-heading"><h2>{row.title}</h2>{row.href && <Link className="view-all" href={row.href}>Explore <ChevronRight size={15}/></Link>}</div><div className="poster-rail">{row.items.slice(0,20).map((item,index)=><TmdbTitleCard key={item.id} item={item} rank={row.title === "Trending This Week" ? index + 1 : undefined}/>)}</div></section></div>)}
         <p className="catalogue-note">Entertainment metadata and artwork supplied by TMDB. Ratings displayed here are TMDB user scores, not IMDb ratings.</p>
       </div>
-      <aside className="home-side-ad"><span className="ad-label">Advertisement</span><AdsterraSidebar /></aside>
     </main>
   </>;
 }
