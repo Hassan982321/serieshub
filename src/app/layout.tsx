@@ -50,8 +50,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Adsterra placement="footer" />
         <AdsterraSocialBar />
-        <Footer />
         <AdsterraNative />
+        <Footer />
       </body>
     </html>
   );
