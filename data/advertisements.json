@@ -36,6 +36,12 @@
       "code": "",
       "desktop": true,
       "mobile": true
+    },
+    "sidebar": {
+      "enabled": true,
+      "code": "<script>atOptions = { 'key' : '1701935d731ef780494ced90f3c672ff', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };</script>\n<script data-cfasync=\"false\" src=\"https://bancadeltempoidea.org/22/1701935d731ef780494ced90f3c672ff\"></script>",
+      "desktop": true,
+      "mobile": false
     }
   },
   "socialBar": {

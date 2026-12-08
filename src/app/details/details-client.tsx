@@ -8,6 +8,7 @@ import {
   type TmdbTitle, type TmdbWatchProvidersResponse, type TmdbWatchProvider
 } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
+import { Adsterra } from "@/components/adsterra";
 
 function DetailsContent() {
   const params = useSearchParams();
@@ -92,6 +93,7 @@ function DetailsContent() {
         </div>
       </div>
     </section>
+    <div className="ad-horizontal-wrap detail-ad-top"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
     <main className="detail-body">
       <section className="watch-availability">
         <h2 className="subheading">Where to watch in Pakistan</h2>
@@ -126,6 +128,7 @@ function DetailsContent() {
       </section>}
 
       {similar.length > 0 && <section className="content-section"><div className="section-heading"><h2>More like this</h2></div><div className="poster-rail">{similar.map(x => <TmdbTitleCard key={x.id} item={x}/>)}</div></section>}
+      <div className="ad-horizontal-wrap"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
       <p className="catalogue-note">Metadata and artwork provided by TMDB. SeriesHub is an independent discovery service and is not endorsed or certified by TMDB.</p>
     </main>
   </>;

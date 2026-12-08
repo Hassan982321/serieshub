@@ -58,6 +58,10 @@ export function AdsterraBanner() {
   return <Adsterra placement="homepage" />;
 }
 
+export function AdsterraSidebar() {
+  return <Adsterra placement="sidebar" />;
+}
+
 export function AdsterraNative() {
   return <Adsterra placement="betweenCards" />;
 }
