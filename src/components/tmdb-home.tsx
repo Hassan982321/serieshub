@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Play, Info, Star, ChevronRight, ChevronLeft } from "lucide-react";
 import { mediaTypeOf, posterOf, scoreOf, titleOf, yearOfTmdb, tmdb, type TmdbTitle, type TmdbResponse } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
+import { AdsterraBanner } from "@/components/adsterra";
 
 type Row = { title: string; items: TmdbTitle[]; href?: string };
 export function TmdbHome() {

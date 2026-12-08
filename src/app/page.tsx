@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TmdbHome } from '@/components/tmdb-home';
-import { AdsterraBanner } from '@/components/adsterra';
 
 export const metadata: Metadata = {
   title: 'Trending TV Shows & Movies',
@@ -18,7 +17,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return <>
     <TmdbHome />
-    <AdsterraBanner />
     <section className="page-shell" aria-labelledby="serieshub-intro-heading">
       <h2 id="serieshub-intro-heading" className="subheading">Discover TV shows and movies with SeriesHub</h2>
       <p className="page-description">SeriesHub is an entertainment discovery guide for people deciding what to watch next. Explore trending television series and movies, browse popular genres, compare audience ratings and read title guides with story summaries, release information and cast details.</p>

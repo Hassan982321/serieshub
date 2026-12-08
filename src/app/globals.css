@@ -141,3 +141,12 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .ranking-live-meta p{font-size:12px;color:#999;margin:7px 0 0}
 .top10-tabs a[aria-current=page]{background:#351519;border-color:#e50914;color:#fff}
 @media(max-width:680px){.detail-action-row{align-items:stretch;flex-direction:column}.detail-action-row>a{justify-content:center}.ranking-poster{width:66px;min-width:66px}.ranking-poster .poster-wrap{width:66px}.ranking-live-meta strong{font-size:12px}.ranking-live-meta p{font-size:10px}}
+
+/* Homepage 468x60 Adsterra banner in a right-hand sidebar */
+.home-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 468px;gap:28px;align-items:start}
+.home-content-main{min-width:0}
+.home-side-ad{position:sticky;top:100px;min-width:0;max-width:100%;overflow:hidden;padding-top:8px}
+.home-side-ad .ad-label{display:block;color:#777;text-align:center;text-transform:uppercase;letter-spacing:1.5px;font-size:9px;margin-bottom:8px}
+.home-side-ad .ad-slot{margin:0 auto;max-width:100%;min-height:60px}
+@media(max-width:1100px){.home-content-layout{grid-template-columns:minmax(0,1fr) 320px;gap:18px}}
+@media(max-width:760px){.home-content-layout{display:flex;flex-direction:column}.home-side-ad{position:static;width:100%;align-self:center}.home-side-ad .ad-slot{width:100%}}
