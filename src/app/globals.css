@@ -196,3 +196,39 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .home-top-ad .ad-slot,.home-hero-ad .ad-slot,.detail-ad-top .ad-slot,.detail-cast-ad .ad-slot,.site-bottom-banner .ad-slot{width:468px;max-width:100%;min-height:60px}
 .home-side-ad,.detail-side-ad{width:160px;min-height:600px}
 @media(max-width:1024px){.home-side-ad,.detail-side-ad{display:none}}
+
+
+/* Keep each Adsterra format locked to its own dimensions. The homepage top
+   banner is always horizontal; the 160x600 unit belongs only in the sidebar. */
+.home-top-ad .ad-slot,
+.home-hero-ad .ad-slot,
+.detail-ad-top .ad-slot,
+.detail-cast-ad .ad-slot,
+.site-bottom-banner .ad-slot {
+  width: 468px !important;
+  max-width: min(468px, 100%) !important;
+  min-height: 60px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.home-top-ad iframe,
+.home-hero-ad iframe,
+.detail-ad-top iframe,
+.detail-cast-ad iframe,
+.site-bottom-banner iframe {
+  width: 468px !important;
+  max-width: 100% !important;
+  height: 60px !important;
+}
+.home-side-ad .ad-slot,
+.detail-side-ad .ad-slot {
+  width: 160px !important;
+  max-width: 160px !important;
+  min-height: 600px !important;
+}
+.home-side-ad iframe,
+.detail-side-ad iframe {
+  width: 160px !important;
+  max-width: 160px !important;
+  height: 600px !important;
+}
