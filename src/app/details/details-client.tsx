@@ -8,7 +8,7 @@ import {
   type TmdbTitle, type TmdbWatchProvidersResponse, type TmdbWatchProvider
 } from "@/lib/tmdb";
 import { TmdbTitleCard } from "@/components/tmdb-title-card";
-import { Adsterra } from "@/components/adsterra";
+import { Adsterra, AdsterraSidebar } from "@/components/adsterra";
 
 function DetailsContent() {
   const params = useSearchParams();
@@ -94,6 +94,7 @@ function DetailsContent() {
       </div>
     </section>
     <div className="ad-horizontal-wrap detail-ad-top"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
+    <div className="detail-page-layout">
     <main className="detail-body">
       <section className="watch-availability">
         <h2 className="subheading">Where to watch in Pakistan</h2>
@@ -118,11 +119,31 @@ function DetailsContent() {
         <div className="info-box"><span>Networks</span><strong>{item.networks?.map(x => x.name).join(", ") || "Not available"}</strong></div>
       </div>
 
-      {cast.length > 0 && <>
-        <div className="ad-horizontal-wrap detail-cast-ad"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
-        <h2 className="subheading">Cast & characters</h2>
-        <div className="cast-grid">{cast.map(person => <div className="cast-card" key={person.id}>{person.profile_path ? <img src={posterOf(person.profile_path, "w185")} alt={person.name}/> : <div style={{ aspectRatio: "3/4", background: "#292929" }}/>}<div><strong>{person.name}</strong><span>{person.character || "Cast member"}</span></div></div>)}</div>
-      </>}
+      {cast.length > 0 && (
+        <>
+          <div className="ad-horizontal-wrap detail-cast-ad">
+            <span className="ad-label">Advertisement</span>
+            <Adsterra placement="homepage" />
+          </div>
+          <h2 className="subheading">Cast & characters</h2>
+          <div className="cast-grid">
+            {cast.map((person) => {
+              const image = person.profile_path
+                ? <img src={posterOf(person.profile_path, "w185")} alt={person.name} />
+                : <div style={{ aspectRatio: "3/4", background: "#292929" }} />;
+              return (
+                <div className="cast-card" key={person.id}>
+                  {image}
+                  <div>
+                    <strong>{person.name}</strong>
+                    <span>{person.character || "Cast member"}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {trailerKey && <section className="trailer-section" id="trailer">
         <h2 className="subheading">Official trailer</h2>
@@ -135,6 +156,8 @@ function DetailsContent() {
       <div className="ad-horizontal-wrap"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
       <p className="catalogue-note">Metadata and artwork provided by TMDB. SeriesHub is an independent discovery service and is not endorsed or certified by TMDB.</p>
     </main>
+    <aside className="detail-side-ad"><span className="ad-label">Advertisement</span><AdsterraSidebar /></aside>
+    </div>
   </>;
 }
 export default function DetailsPage() {

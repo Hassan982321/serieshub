@@ -164,3 +164,13 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .detail-ad-top{margin:18px auto 8px}
 @media(max-width:1024px){.home-content-layout{display:flex;flex-direction:column}.home-side-ad{display:none}}
 @media(max-width:760px){.ad-horizontal-wrap{margin:22px auto 32px}.ad-horizontal-wrap .ad-slot{width:100%}}
+
+
+/* Detail-page desktop sidebar advertisement */
+.detail-page-layout{max-width:1600px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:28px;align-items:start}
+.detail-page-layout .detail-body{min-width:0;width:100%;padding:0 0 40px}
+.detail-side-ad{width:160px;min-height:600px;overflow:hidden;position:sticky;top:100px;margin-top:24px}
+.detail-side-ad .ad-label{display:block;color:#777;text-align:center;text-transform:uppercase;letter-spacing:1.5px;font-size:9px;margin-bottom:8px}
+.detail-side-ad .ad-slot{width:160px;min-height:600px;max-width:160px}
+.detail-side-ad iframe{max-width:100%}
+@media(max-width:1024px){.detail-page-layout{display:block;padding:0 16px 30px}.detail-side-ad{display:none}.detail-page-layout .detail-body{padding-bottom:30px}}
