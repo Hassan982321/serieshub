@@ -189,6 +189,10 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .home-side-ad iframe{max-width:100%}
 @media(max-width:1024px){.home-content-layout{display:block}.home-side-ad{display:none}}
 
-/* Homepage uses horizontal banners above and below the hero; no vertical sidebar ad. */
-.home-content-layout{display:block!important}
-.home-content-main{width:100%;min-width:0}
+/* Homepage horizontal banners sit around the hero; vertical sidebar remains beside catalogue. */
+
+/* Keep horizontal placements horizontal and retain vertical sidebars on desktop. */
+.home-top-ad,.home-hero-ad,.detail-ad-top,.detail-cast-ad,.site-bottom-banner{width:100%;display:flex;flex-direction:column;align-items:center}
+.home-top-ad .ad-slot,.home-hero-ad .ad-slot,.detail-ad-top .ad-slot,.detail-cast-ad .ad-slot,.site-bottom-banner .ad-slot{width:468px;max-width:100%;min-height:60px}
+.home-side-ad,.detail-side-ad{width:160px;min-height:600px}
+@media(max-width:1024px){.home-side-ad,.detail-side-ad{display:none}}
