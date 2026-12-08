@@ -5,15 +5,26 @@ import { useEffect } from "react";
 const SMARTLINK_URL = "https://directyp.org/4/138492b84aae95f0c72c0b9de7e77f02";
 const SESSION_KEY = "serieshub-smartlink-opened";
 
+// These elements represent real content or intentional controls, not blank space.
+const PROTECTED_CLICK_TARGETS = [
+  "a", "button", "input", "textarea", "select", "option", "label",
+  "img", "video", "audio", "iframe", "svg", "canvas",
+  "[role='button']", "[role='link']", "[contenteditable='true']",
+  "[data-no-smartlink]", ".poster-card", ".poster-rail",
+  ".ad-slot", ".ad-horizontal-wrap", ".home-hero-content",
+  ".home-hero-controls", ".detail-content", ".detail-poster",
+  ".site-footer a", ".footer-links"
+].join(",");
+
 export function SmartlinkBlankArea() {
   useEffect(() => {
     function handleBlankAreaClick(event: MouseEvent) {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      // Only clicks directly on an empty page background count.
-      // Links, controls, cards, posters, text, and ad placements keep working normally.
-      if (!target.matches(".home-hero, .home-content-layout, .detail-hero, .detail-shade, .detail-body")) return;
+      // Any genuine blank background/container area across the site can trigger it.
+      // Actual text/content, media, posters, advertisements and controls are excluded.
+      if (target.closest(PROTECTED_CLICK_TARGETS)) return;
 
       try {
         if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
