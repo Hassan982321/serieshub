@@ -5,6 +5,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Adsterra, AdsterraSocialBar } from '@/components/adsterra';
 import { settings } from '@/lib/content/data';
+import { SmartlinkBlankArea } from '@/components/smartlink-blank-area';
 
 export const metadata: Metadata = {
   metadataBase: new URL(settings.siteUrl),
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <Header />
+        <SmartlinkBlankArea />
         <Adsterra placement="header" />
         {children}
         <Adsterra placement="footer" />
