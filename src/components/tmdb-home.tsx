@@ -73,10 +73,13 @@ export function TmdbHome() {
         <button type="button" aria-label="Next featured title" onClick={() => moveSlide(1)}><ChevronRight size={18}/></button>
       </div>}
     </section>}
-    <main className="page-shell">
-      {error && <p className="tmdb-warning">{error}</p>}
-      {rows.map(row => <section className="content-section" key={row.title}><div className="section-heading"><h2>{row.title}</h2>{row.href && <Link className="view-all" href={row.href}>Explore <ChevronRight size={15}/></Link>}</div><div className="poster-rail">{row.items.slice(0,20).map((item,index)=><TmdbTitleCard key={item.id} item={item} rank={row.title === "Trending This Week" ? index + 1 : undefined}/>)}</div></section>)}
-      <p className="catalogue-note">Entertainment metadata and artwork supplied by TMDB. Ratings displayed here are TMDB user scores, not IMDb ratings.</p>
+    <main className="page-shell home-content-layout">
+      <div className="home-content-main">
+        {error && <p className="tmdb-warning">{error}</p>}
+        {rows.map(row => <section className="content-section" key={row.title}><div className="section-heading"><h2>{row.title}</h2>{row.href && <Link className="view-all" href={row.href}>Explore <ChevronRight size={15}/></Link>}</div><div className="poster-rail">{row.items.slice(0,20).map((item,index)=><TmdbTitleCard key={item.id} item={item} rank={row.title === "Trending This Week" ? index + 1 : undefined}/>)}</div></section>)}
+        <p className="catalogue-note">Entertainment metadata and artwork supplied by TMDB. Ratings displayed here are TMDB user scores, not IMDb ratings.</p>
+      </div>
+      <aside className="home-side-ad" aria-label="Advertisement"><span className="ad-label">Advertisement</span><AdsterraBanner /></aside>
     </main>
   </>;
 }
