@@ -3,7 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import { Adsterra, AdsterraSocialBar } from '@/components/adsterra';
+import { Adsterra, AdsterraNative, AdsterraSocialBar } from '@/components/adsterra';
 import { settings } from '@/lib/content/data';
 import { SmartlinkBlankArea } from '@/components/smartlink-blank-area';
 
@@ -51,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Adsterra placement="footer" />
         <AdsterraSocialBar />
         <Footer />
+        <AdsterraNative />
       </body>
     </html>
   );

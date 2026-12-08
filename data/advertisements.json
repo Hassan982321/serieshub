@@ -20,10 +20,10 @@
       "mobile": true
     },
     "betweenCards": {
-      "enabled": false,
-      "code": "",
+      "enabled": true,
+      "code": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bancadeltempoidea.org/21/c4bffee7e9bad8fed2847a2986ae360a\"></script>\n<div id=\"container-c4bffee7e9bad8fed2847a2986ae360a\"></div>",
       "desktop": true,
-      "mobile": false
+      "mobile": true
     },
     "header": {
       "enabled": false,
