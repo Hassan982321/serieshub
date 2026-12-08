@@ -121,7 +121,8 @@ function DetailsContent() {
       {cast.length > 0 && <>
         <div className="ad-horizontal-wrap detail-cast-ad"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
         <h2 className="subheading">Cast & characters</h2>
-        <div className="cast-grid">{cast.map(person => <div className="cast-card" key={person.id}>{person.profile_path ? <img src={posterOf(person.profile_path, "w185")} alt={person.name}/> : <div style={{ aspectRatio: "3/4", background: "#292929" }}/>}<div><strong>{person.name}</strong><span>{person.character || "Cast member"}</span></div></div>)}</>}
+        <div className="cast-grid">{cast.map(person => <div className="cast-card" key={person.id}>{person.profile_path ? <img src={posterOf(person.profile_path, "w185")} alt={person.name}/> : <div style={{ aspectRatio: "3/4", background: "#292929" }}/>}<div><strong>{person.name}</strong><span>{person.character || "Cast member"}</span></div></div>)}</div>
+      </>}
 
       {trailerKey && <section className="trailer-section" id="trailer">
         <h2 className="subheading">Official trailer</h2>
