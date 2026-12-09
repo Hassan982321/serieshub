@@ -107,6 +107,7 @@ function DetailsContent() {
         </div>}
         <p className="watch-credit">Streaming links and provider availability are supplied by TMDB / JustWatch and may change by region.</p>
       </section>
+      <div className="ad-horizontal-wrap detail-break-ad"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
 
       <h2 className="subheading">Title information</h2>
       <div className="info-grid">
@@ -118,6 +119,7 @@ function DetailsContent() {
         <div className="info-box"><span>Production</span><strong>{item.production_companies?.map(x => x.name).join(", ") || "Not available"}</strong></div>
         <div className="info-box"><span>Networks</span><strong>{item.networks?.map(x => x.name).join(", ") || "Not available"}</strong></div>
       </div>
+      <div className="ad-horizontal-wrap detail-break-ad"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
 
       {cast.length > 0 && (
         <>
