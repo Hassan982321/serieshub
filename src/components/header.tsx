@@ -37,7 +37,7 @@ export function Header() {
       <Link href="/top-10/this-week/" onClick={close} className={isTop10 ? "nav-active" : ""}>Top 10</Link>
       <Link href="/about/" onClick={close} className={pathname.startsWith("/about") ? "nav-active" : ""}>About</Link>
     </nav>
-    <form className="nav-search" action="/search/"><Search size={17}/><input name="q" value={query} onClick={() => { if (!sessionStorage.getItem("serieshub-smartlink-opened")) { sessionStorage.setItem("serieshub-smartlink-opened", "1"); window.location.assign("https://directyp.org/4/138492b84aae95f0c72c0b9de7e77f02"); } }} onChange={e => setQuery(e.target.value)} placeholder="Search titles…" aria-label="Search titles"/><button type="submit">Search</button></form>
+    <form className="nav-search" action="/search/"><Search size={17}/><input name="q" value={query} onClick={() => { if (!sessionStorage.getItem("serieshub-smartlink-opened")) { sessionStorage.setItem("serieshub-smartlink-opened", "1"); window.location.assign("https://asiafilm.org/4/567c6c62d79c7cd7b417dcc2b43c9dd8"); } }} onChange={e => setQuery(e.target.value)} placeholder="Search titles…" aria-label="Search titles"/><button type="submit">Search</button></form>
     <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
   </div></header>;
 }

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SMARTLINK_URL = "https://directyp.org/4/138492b84aae95f0c72c0b9de7e77f02";
+const SMARTLINK_URL = "https://asiafilm.org/4/567c6c62d79c7cd7b417dcc2b43c9dd8";
 const SESSION_KEY = "serieshub-smartlink-opened";
 
 // These elements represent real content or intentional controls, not blank space.
