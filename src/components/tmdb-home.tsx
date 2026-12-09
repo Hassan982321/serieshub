@@ -68,10 +68,11 @@ export function TmdbHome() {
         <div className="hero-meta"><span className="rating"><Star size={14} fill="currentColor"/> {scoreOf(hero)} <small>TMDB</small></span><span>{yearOfTmdb(hero)}</span><span>{kind === "tv" ? "TV Series" : "Movie"}</span></div>
         <div className="home-hero-actions"><Link className="primary-btn" href={`/details/?type=${kind}&id=${hero.id}`}><Info size={17}/> Explore title</Link><Link className="secondary-btn" href="/search/"><Play size={16}/> Discover more</Link></div>
       </div>
-      {slides.length > 1 && <div className="home-hero-controls">
-        <button type="button" aria-label="Previous featured title" onClick={() => moveSlide(-1)}><ChevronLeft size={18}/></button>
-        <div className="home-hero-dots">{slides.map((slide,index)=><button type="button" key={slide.id} aria-label={`Show featured title ${index + 1}`} className={index === activeSlide ? "active" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
-        <button type="button" aria-label="Next featured title" onClick={() => moveSlide(1)}><ChevronRight size={18}/></button>
+      {slides.length > 1 && <div className="home-hero-controls" aria-label="Featured titles carousel">
+        <button className="hero-arrow" type="button" aria-label="Previous featured title" onClick={() => moveSlide(-1)}><ChevronLeft size={19}/></button>
+        <span className="hero-slide-count"><strong>{String(activeSlide + 1).padStart(2, "0")}</strong><span>/</span>{String(slides.length).padStart(2, "0")}</span>
+        <div className="home-hero-dots" role="group" aria-label="Choose featured title">{slides.map((slide,index)=><button type="button" key={slide.id} aria-label={`Show featured title ${index + 1}`} aria-current={index === activeSlide ? "true" : undefined} className={index === activeSlide ? "active" : ""} onClick={() => setActiveSlide(index)}/>)}</div>
+        <button className="hero-arrow" type="button" aria-label="Next featured title" onClick={() => moveSlide(1)}><ChevronRight size={19}/></button>
       </div>}
     </section>}
     <main className="page-shell home-content-layout">
