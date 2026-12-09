@@ -348,3 +348,16 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
   .home-hero-dots button{width:12px!important;min-width:12px!important}
   .home-hero-dots button.active{width:25px!important;min-width:25px!important}
 }
+
+
+/* Consistent horizontal banner directly below the navigation on every section. */
+.site-header-banner{margin:0 auto 18px;min-height:78px;padding:8px 16px 0;background:linear-gradient(180deg,#0b0b0b,#101010)}
+.site-header-banner .ad-slot{width:468px;max-width:min(468px,100%);min-height:60px;margin:0 auto}
+.site-header-banner iframe{width:468px!important;max-width:100%!important;height:60px!important}
+.home-seo-ad{margin:12px auto 26px;min-height:78px}
+.home-seo-ad .ad-slot{width:468px;max-width:min(468px,100%);min-height:60px;margin:0 auto}
+.home-seo-ad iframe{width:468px!important;max-width:100%!important;height:60px!important}
+@media(max-width:680px){
+ .site-header-banner{margin-bottom:12px;padding:6px 10px 0;min-height:72px}
+ .home-seo-ad{margin:10px auto 20px;min-height:72px}
+}

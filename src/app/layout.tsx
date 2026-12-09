@@ -60,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <Header />
+        <div className="ad-horizontal-wrap site-header-banner"><span className="ad-label">Advertisement</span><Adsterra placement="homepage" /></div>
         <SmartlinkBlankArea />
         {children}
         <AdsterraSocialBar />
